@@ -390,8 +390,19 @@ print('\n' + '=' * 78)
 print('C.  T0142 consecutive cycles (R10-1 / R7)')
 print('=' * 78)
 cyc = defaultdict(list)
-for fp in sorted(glob.glob(os.path.join(REV, 'multicycle_strategy_compare_20260905_173011',
-                                        '*', 'raw_data', '*.npz'))):
+# Drive the file list from summary.csv, exactly as section B does.  Globbing
+# '<batch>/*/raw_data/*.npz' also descends into an earlier single-repeat batch
+# nested inside this directory, which would add a 6th run that is not one of the
+# five repeats reported in the letter.
+_fps = []
+for sf in glob.glob(os.path.join(REV, '**', '*173011', 'summary.csv'), recursive=True):
+    base = os.path.dirname(sf)
+    for r in csv.DictReader(open(sf)):
+        fp = os.path.join(base, 'raw_data',
+                          os.path.basename(r['raw_data_path'].replace('\\', '/')))
+        if os.path.exists(fp):
+            _fps.append(fp)
+for fp in sorted(_fps):
     t, s, Pw, ok, d = load(fp)
     ev = events(d)
     fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
