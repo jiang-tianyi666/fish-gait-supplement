@@ -1,0 +1,2 @@
+run_id,candidate_id,strategy,freq,amp,cycle_start_speed_Ui,speed_switch_Uf,speed_switch_Ui,time_burst_beats,time_burst_duration_s,time_coast_s,target_cycles_N,startup_freq,startup_amp,startup_target_speed,startup_speed_source,notes
+T0142-HF24-B20-C15_time_switch,T0142-HF24-B20-C15,time_switch,0.75,0.46,0.12,0.162,0.12,1,2.0,1.5,4,2.4,0.46,0.12,fd,T0142 high-frequency startup with compensated burst and shortened coast for stable three-cycle pilot

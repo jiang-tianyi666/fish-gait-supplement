@@ -1,0 +1,4 @@
+candidate_id,freq,amp,cycle_start_speed_Ui,speed_switch_Uf,speed_switch_Ui,time_burst_beats,time_burst_duration_s,time_coast_s,min_coast_s,max_coast_s,max_burst_s,target_cycles_N,ref_mean_speed_m_s,ref_cycle_period_s,startup_freq,startup_amp,startup_target_speed,startup_speed_source,notes
+R102B-TS-F24-P2,2.4,0.46,0.240,0.298,0.240,2,0.833333,2.350000,0.30,2.80,1.40,2,0.2525,3.183333,2.4,0.46,0.240,fd,pilot2 coast-only calibration from accepted pilot cycle2
+R102B-TS-F18-P2,1.8,0.46,0.242,0.284,0.242,2,0.990000,1.750000,0.30,2.20,1.50,2,0.2525,2.740000,2.4,0.46,0.242,fd,pilot2 coast-only calibration from accepted pilot cycle2
+R102B-TS-F30-P2,3.0,0.46,0.225,0.283,0.225,3,0.868000,2.570000,0.30,3.10,1.40,2,0.2525,3.438000,2.4,0.46,0.225,fd,pilot2 coast-only calibration from accepted pilot cycle2

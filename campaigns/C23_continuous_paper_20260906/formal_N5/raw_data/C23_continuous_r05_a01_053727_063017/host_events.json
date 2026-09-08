@@ -1,0 +1,28 @@
+[
+  {
+    "name": "arm_sent",
+    "t": 0.500068299996201,
+    "speed": 0.010890362922109615
+  },
+  {
+    "name": "entry_requested",
+    "t": 1.7102409999934025,
+    "speed": 0.1903877974606612
+  },
+  {
+    "name": "entry_confirmed",
+    "t": 1.8905220999731682,
+    "attempts": 4,
+    "phase": 4
+  },
+  {
+    "name": "continuous_recording",
+    "t": 1.8905220999731682,
+    "speed": 0.18259327201003606
+  },
+  {
+    "name": "continuous_end",
+    "t": 8.510050599987153,
+    "reason": "boundary"
+  }
+]

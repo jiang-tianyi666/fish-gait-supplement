@@ -1,0 +1,39 @@
+{
+  "label": "C23_continuous_r01_a01_053455_207964",
+  "status": "completed",
+  "mode": "continuous",
+  "acquisition_pass": true,
+  "cycles": [
+    {
+      "start_s": 5.83572259999346,
+      "end_s": 7.876538926524072,
+      "duration_s": 2.040816326530612,
+      "distance_m": 0.5028786358479442,
+      "energy_j": 3.7374152430296217,
+      "mean_speed": 0.24641053156549272,
+      "mean_power": 1.8313334690845149,
+      "cot": 7.764681139892332,
+      "start_speed": 0.23335676814453685,
+      "end_speed": 0.26319414697619514,
+      "peak_speed": 0.2835713655176186,
+      "closure": 0.12786163893552716,
+      "speed_cv": 0.07023766185562359,
+      "relative_slope_s": 0.050960549615228716,
+      "beat_mean_speed_cv": 0.013910111813639185,
+      "beat_mean_relative_slope_s": 0.019278431405355016,
+      "cycle": 1,
+      "tracking_ok_fraction": 1.0,
+      "udp_ok_fraction": 1.0
+    }
+  ],
+  "issues": [],
+  "scientific_validity": "pending waveform comparison and independent-repeat analysis",
+  "clock_mapping": "device time for power/events; minimum receive-delay offset for vision",
+  "offset_spread_ms": 15.650000015739352,
+  "window_selection": "earliest complete post-settle window meeting frozen criteria",
+  "cot": 7.764681139892332,
+  "mean_speed": 0.24641053156549272,
+  "energy_j": 3.7374152430296217,
+  "distance_m": 0.5028786358479442,
+  "cycles_2_to_N_cot_cv": null
+}

@@ -1,0 +1,99 @@
+# Supplementary material — Reconstructing Intermittent Swimming Gaits from Acceleration Trials
+
+Anonymous supplement to an IEEE RA-L submission under double-anonymous review.
+
+Everything the letter could not fit inside the page limit: the full derivation,
+the symbol table, the calibration records, the replay archives from the
+validation campaigns, and the analysis code that regenerates every number and
+every figure in the letter and in the author's response.
+
+## Quick start
+
+```bash
+export FISH_ROOT=$(pwd)
+python experiment/scripts/rebuttal_tables.py     # every number in the response
+python experiment/scripts/optimize_cot.py        # analytic speed-CoT envelope
+python experiment/scripts/make_paper_figures.py  # the paper figures
+```
+
+Requires Python ≥3.10 with `numpy`, `scipy`, `matplotlib`, `pandas`, `h5py`.
+All scripts resolve paths from `FISH_ROOT`, defaulting to the repository root, so
+no path editing is needed.
+
+## Layout
+
+```
+derivation/
+  derivation.tex, derivation.pdf   full derivation: assumptions A1-A4, burst tanh
+                                   law, quadratic-drag coast, cycle concatenation,
+                                   CoT with idle power, drag ratio
+  symbols.md                       complete symbol table (Reviewer 7)
+
+experiment/scripts/
+  unified_metrics.py               THE data-reduction convention. Distance is net
+                                   travel along the run's principal axis taken
+                                   from position_world; energy is the integral of
+                                   the RAW power channel. Every table and figure
+                                   below goes through this module.
+  rebuttal_tables.py               regenerates every number quoted in the author's
+                                   response, from the raw records
+  reconstruct_windows.py           integer-beat window extraction -> 498 windows
+  optimize_cot.py                  analytic optimal envelope, with and without
+                                   idle power
+  calibrate_idle_power.py          P_idle = 0.656 W from 249 trials
+  make_*.py                        one script per figure in the letter
+  figstyle.py                      shared matplotlib style
+
+experiment/burst_coast/phase_a_grid_20260420/raw_data/
+  261 acceleration trials of the primary build (957 g, L = 0.41 m) on the
+  frequency x burst-cycle-count grid. This is the reconstruction dataset.
+
+experiment/burst_only/data/, experiment/data/
+  burst-only trials for the four drive configurations, used for the acceleration
+  law calibration and the data-collapse figure. fit_parameters.csv holds the
+  per-trial tanh fits from which U_inf(f) and tau(f) are taken.
+
+experiment/raw_data_closed_loop/
+  the six closed-loop intermittent gaits run from the optimizer set-points
+
+campaigns/
+  R10-2B_time_switch_20260906_v2/  same-speed neighbourhood, four gaits x 5 repeats
+  multicycle_strategy_compare_*/   multi-cycle replays, four consecutive cycles
+  C21_/C23_/T0142_continuous_*/    speed-matched continuous baselines
+  r10_2_fixed_replay_*/            fixed-timing replay archive
+
+tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
+```
+
+## Conventions worth knowing before reading the code
+
+- **CoT = E/(m·D)**, J kg<sup>-1</sup> m<sup>-1</sup>, **without g**.
+- **Distance** is net axial travel along the run's principal axis, from
+  `position_world`. A finite-difference speed integral over-reads by ≈10% on
+  intermittent records; `unified_metrics.py` exists to keep every archive on one
+  definition.
+- **Power** is the raw channel, not `filtered_power`. The latter is a causal lag
+  filter, which moves energy across the boundaries of a finite window.
+- **Only converged cycles** enter the intermittent-versus-continuous comparison
+  (start/end speed closing within 5%). A whole multi-cycle window mixes the
+  startup cycle with the final cycle truncated by the end of the usable straight,
+  and understates the intermittent gait.
+- **Integer-beat lattice**: a window opens on a whole-beat boundary `k/f` and
+  closes when the coast decays back to the start speed, so both endpoints match
+  in speed and in oscillation phase. Phase closure is what makes the admissible
+  set discrete.
+
+## Reproducing the figures
+
+| Letter | Script |
+|---|---|
+| Fig. 1 concept | `make_concept_figure.py` |
+| Fig. 2 platform | photograph, not generated |
+| Fig. 3 characterization (a–d) | `make_fish_grid_figures.py`, `make_power_cd_figures.py` |
+| Fig. 4 data collapse | `make_collapse_merged_figure.py` |
+| Fig. 5 power / C_D–Re / duty | `make_power_cd_figures.py` |
+| Fig. 6 envelope vs windows | `make_paper_figures.py` |
+| Fig. 7 multi-cycle validation | `make_multicycle_paper_figure.py` |
+
+`make_int_vs_cont_raw_figure.py` and `make_convention_audit_figure.py` produce the
+supporting figures used in the author's response.

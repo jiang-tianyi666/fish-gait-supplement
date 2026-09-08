@@ -1,0 +1,242 @@
+{
+  "plan": {
+    "version": 1.0,
+    "mass_kg": 0.95716,
+    "cycles": 1,
+    "repeats": 5,
+    "rest_s": 1,
+    "boundary_margin_m": 0.15,
+    "startup_timeout_s": 8.0,
+    "run_timeout_s": 24.0,
+    "switch_ack_timeout_s": 1.0,
+    "vision_timeout_s": 0.2,
+    "sensor_timeout_s": 0.2,
+    "speed_window_s": 0.15,
+    "entry_tolerance": 0.05,
+    "steady_tolerance": 0.05,
+    "steady_cv": 0.05,
+    "steady_relative_slope_s": 0.02,
+    "settle_min_s": 0.5,
+    "steady_window_beats": 2,
+    "measure_beats": 2,
+    "frozen": true,
+    "candidates": {
+      "T0142": {
+        "freq": 2.4,
+        "amp": 0.46,
+        "ui": 0.14,
+        "period_s": 3.5,
+        "startup_dist_m": 0.18,
+        "cycle_dist_m": 0.515,
+        "ref_mean_speed": 0.14575,
+        "ref_peak_speed": 0.171,
+        "ref_cot": 8.723,
+        "continuous_freq": 0.51,
+        "continuous_switch_speed": 0.125
+      },
+      "C21": {
+        "freq": 2.1,
+        "amp": 0.46,
+        "ui": 0.219,
+        "period_s": 2.828,
+        "startup_dist_m": 0.38,
+        "cycle_dist_m": 0.735,
+        "ref_mean_speed": 0.20514,
+        "ref_peak_speed": 0.319,
+        "ref_cot": 7.079,
+        "continuous_freq": 0.84,
+        "continuous_switch_speed": 0.18
+      },
+      "C23": {
+        "freq": 2.3,
+        "amp": 0.46,
+        "ui": 0.269,
+        "period_s": 2.1431,
+        "startup_dist_m": 0.54,
+        "cycle_dist_m": 0.605,
+        "ref_mean_speed": 0.2453,
+        "ref_peak_speed": 0.385,
+        "ref_cot": 6.886,
+        "continuous_freq": 0.98,
+        "continuous_switch_speed": 0.19
+      }
+    }
+  },
+  "config": {
+    "experiment": {
+      "experiment_id": "phase_a_grid_20260420",
+      "frozen": true,
+      "global": {
+        "A_max": 0.46,
+        "N_range_allowed": [
+          2,
+          8
+        ],
+        "f_range_allowed": [
+          0.5,
+          4.0
+        ],
+        "base_random_seed": 42
+      },
+      "rounds": [
+        {
+          "id": 1,
+          "type": "exploration",
+          "N_values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "f_values": [
+            0.5,
+            0.75,
+            1.0,
+            1.3,
+            1.5,
+            1.8,
+            2.1,
+            2.4,
+            2.7,
+            3.0,
+            3.5,
+            4.0
+          ],
+          "repetitions": 1,
+          "amplitude": 0.46,
+          "status": "complete"
+        },
+        {
+          "id": 2,
+          "type": "exploration",
+          "N_values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "f_values": [
+            0.5,
+            0.75,
+            1.0,
+            1.3,
+            1.5,
+            1.8,
+            2.1,
+            2.4,
+            2.7,
+            3.0,
+            3.5,
+            4.0
+          ],
+          "repetitions": 1,
+          "amplitude": 0.46,
+          "status": "complete"
+        },
+        {
+          "id": 3,
+          "type": "refinement",
+          "source": "speed_envelope",
+          "N_values_whitelist": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "v_bar_range": [
+            0.18,
+            0.3
+          ],
+          "f_step": 0.2,
+          "neighborhood_radius_f": 0.4,
+          "repetitions": 3,
+          "amplitude": 0.46,
+          "status": "planned"
+        }
+      ],
+      "v_window_search_min": 0.1,
+      "v_window_search_max": 0.5,
+      "pool_boundary": {
+        "x_min": -0.941,
+        "x_max": 1.522,
+        "y_min": 0.015,
+        "y_max": 1.156,
+        "margin_front": 0.13,
+        "margin_back": 0.0,
+        "margin_left": 0.06,
+        "margin_right": 0.05
+      },
+      "pool_effective_region": {
+        "x_min": -0.9626933932304382,
+        "x_max": 1.288681983947754,
+        "y_min": -0.11615128815174103,
+        "y_max": 0.9928085803985596
+      },
+      "pool_effective_length": 2.251375377178192
+    },
+    "fish": {
+      "mass_kg": 0.95,
+      "total_length": 0.41
+    },
+    "trial": {
+      "max_duration": 30,
+      "v_stop_threshold": 0.0,
+      "rest_between_trials": 0.0,
+      "prompt_before_trial": true,
+      "prompt_before_retry": true,
+      "control_rate_hz": 50.0,
+      "sensor_timeout_s": 0.6,
+      "vision_ready_timeout_s": 1.5,
+      "vision_ready_frames": 3,
+      "precheck_retry_limit": 10,
+      "precheck_retry_wait_s": 0.5,
+      "hardware_retry_limit": 3,
+      "continuous_failure_limit": 3
+    },
+    "window_extraction": {
+      "mode": "cycle_start_equal_speed",
+      "n_candidates": 15,
+      "v_peak_safety_factor": 0.9,
+      "min_window_duration": 0.3,
+      "min_window_displacement": 0.05
+    },
+    "hardware": {
+      "esp32_udp_host": "192.168.1.13",
+      "esp32_udp_port": 25000,
+      "listen_port": 26000,
+      "camera_device": 0,
+      "camera_width": 1920,
+      "camera_height": 1080,
+      "camera_fps": 60,
+      "tracker_config": "configs/vision/tracker_config.json",
+      "camera_calibration_path": "data/calibration/camera_calibration.json",
+      "resample_rate": 30,
+      "sensor_driven_stream": true,
+      "power_lowpass_cutoff": 5.0,
+      "timeout_s": 0.3,
+      "udp_timeout_s": 0.2,
+      "servo": {
+        "center_us": 1500,
+        "swing_us": 500
+      }
+    },
+    "output": {
+      "base_dir": "experiments"
+    }
+  },
+  "args": {
+    "plan": "configs\\continuous_baselines_measured.yaml",
+    "config": "E:\\net\\configs\\phase_a.yaml",
+    "stage": "formal",
+    "modes": "['continuous']",
+    "candidates": "['C23']",
+    "cycles": "None",
+    "dry_run": "False"
+  }
+}

@@ -1,0 +1,3 @@
+run_id,candidate_id,strategy,freq,amp,cycle_start_speed_Ui,speed_switch_Uf,speed_switch_Ui,time_burst_beats,time_burst_duration_s,time_coast_s,target_cycles_N,startup_freq,startup_amp,startup_target_speed,startup_speed_source,notes
+R102B-TS-F24-P3_time_switch,R102B-TS-F24-P3,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,2.35,2,2.4,0.46,0.24,fd,pilot3 repeat incomplete pilot2 with extended safe boundary
+R102B-TS-F30-P3_time_switch,R102B-TS-F30-P3,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.35,2,2.4,0.46,0.225,fd,pilot3 interpolate complete pilot1 and pilot2 runs

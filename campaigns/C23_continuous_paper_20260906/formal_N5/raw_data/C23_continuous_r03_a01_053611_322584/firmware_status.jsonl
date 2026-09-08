@@ -1,0 +1,280 @@
+{"version": 1, "token": 97138112, "device_ms": 2529726, "origin_ms": 2520523, "phase": 4, "events": [[1, 0, 0], [2, 0, 1321], [6, 0, 1321]], "received_monotonic": 380465.9548107}
+{"version": 1, "token": 97138112, "device_ms": 2558185, "origin_ms": 2520523, "phase": 6, "events": [[1, 0, 0], [2, 0, 1321], [6, 0, 1321], [11, 0, 9211]], "received_monotonic": 380466.0693849}
+{"version": 1, "token": 977866050, "device_ms": 2558731, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.6169426}
+{"version": 1, "token": 977866050, "device_ms": 2558769, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.6537787}
+{"version": 1, "token": 977866050, "device_ms": 2558797, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.682611}
+{"version": 1, "token": 977866050, "device_ms": 2558824, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.7098419}
+{"version": 1, "token": 977866050, "device_ms": 2558860, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.7509402}
+{"version": 1, "token": 977866050, "device_ms": 2558896, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.7808671}
+{"version": 1, "token": 977866050, "device_ms": 2558927, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.8113593}
+{"version": 1, "token": 977866050, "device_ms": 2558968, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.8528791}
+{"version": 1, "token": 977866050, "device_ms": 2559006, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.8906749}
+{"version": 1, "token": 977866050, "device_ms": 2559039, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.9238137}
+{"version": 1, "token": 977866050, "device_ms": 2559063, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.9566877}
+{"version": 1, "token": 977866050, "device_ms": 2559093, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380466.9779706}
+{"version": 1, "token": 977866050, "device_ms": 2559131, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.0164222}
+{"version": 1, "token": 977866050, "device_ms": 2559166, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.0548777}
+{"version": 1, "token": 977866050, "device_ms": 2559207, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.0969358}
+{"version": 1, "token": 977866050, "device_ms": 2559247, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.1384484}
+{"version": 1, "token": 977866050, "device_ms": 2559260, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.1607033}
+{"version": 1, "token": 977866050, "device_ms": 2559296, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.1812844}
+{"version": 1, "token": 977866050, "device_ms": 2559338, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.2276253}
+{"version": 1, "token": 977866050, "device_ms": 2559366, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.2600085}
+{"version": 1, "token": 977866050, "device_ms": 2559391, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.2812666}
+{"version": 1, "token": 977866050, "device_ms": 2559428, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.3134226}
+{"version": 1, "token": 977866050, "device_ms": 2559466, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.351245}
+{"version": 1, "token": 977866050, "device_ms": 2559506, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.3911}
+{"version": 1, "token": 977866050, "device_ms": 2559519, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.4042863}
+{"version": 1, "token": 977866050, "device_ms": 2559554, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.4401426}
+{"version": 1, "token": 977866050, "device_ms": 2559596, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.486117}
+{"version": 1, "token": 977866050, "device_ms": 2559638, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.5230794}
+{"version": 1, "token": 977866050, "device_ms": 2559649, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.534329}
+{"version": 1, "token": 977866050, "device_ms": 2559688, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.5729691}
+{"version": 1, "token": 977866050, "device_ms": 2559715, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.5996586}
+{"version": 1, "token": 977866050, "device_ms": 2559754, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.6451518}
+{"version": 1, "token": 977866050, "device_ms": 2559782, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.6726652}
+{"version": 1, "token": 977866050, "device_ms": 2559818, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.703237}
+{"version": 1, "token": 977866050, "device_ms": 2559857, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.7421431}
+{"version": 1, "token": 977866050, "device_ms": 2559900, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.7848274}
+{"version": 1, "token": 977866050, "device_ms": 2559934, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.8190794}
+{"version": 1, "token": 977866050, "device_ms": 2559960, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.8452814}
+{"version": 1, "token": 977866050, "device_ms": 2559986, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.8760387}
+{"version": 1, "token": 977866050, "device_ms": 2560026, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.9110405}
+{"version": 1, "token": 977866050, "device_ms": 2560068, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.9526136}
+{"version": 1, "token": 977866050, "device_ms": 2560079, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380467.9639014}
+{"version": 1, "token": 977866050, "device_ms": 2560118, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.0026094}
+{"version": 1, "token": 977866050, "device_ms": 2560154, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.0384872}
+{"version": 1, "token": 977866050, "device_ms": 2560183, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.068567}
+{"version": 1, "token": 977866050, "device_ms": 2560212, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.0973498}
+{"version": 1, "token": 977866050, "device_ms": 2560247, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.1318634}
+{"version": 1, "token": 977866050, "device_ms": 2560289, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.1822783}
+{"version": 1, "token": 977866050, "device_ms": 2560318, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.2036502}
+{"version": 1, "token": 977866050, "device_ms": 2560348, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.2326518}
+{"version": 1, "token": 977866050, "device_ms": 2560382, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.2666822}
+{"version": 1, "token": 977866050, "device_ms": 2560413, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.297524}
+{"version": 1, "token": 977866050, "device_ms": 2560451, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.3359894}
+{"version": 1, "token": 977866050, "device_ms": 2560479, "origin_ms": 2558731, "phase": 1, "events": [[1, 0, 0]], "received_monotonic": 380468.3636404}
+{"version": 1, "token": 977866050, "device_ms": 2560517, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.402207}
+{"version": 1, "token": 977866050, "device_ms": 2560542, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.4271861}
+{"version": 1, "token": 977866050, "device_ms": 2560580, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.4660767}
+{"version": 1, "token": 977866050, "device_ms": 2560608, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.4927724}
+{"version": 1, "token": 977866050, "device_ms": 2560651, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.5354838}
+{"version": 1, "token": 977866050, "device_ms": 2560687, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.5745639}
+{"version": 1, "token": 977866050, "device_ms": 2560717, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.6021099}
+{"version": 1, "token": 977866050, "device_ms": 2560740, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.6255659}
+{"version": 1, "token": 977866050, "device_ms": 2560776, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.6617511}
+{"version": 1, "token": 977866050, "device_ms": 2560819, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.7043179}
+{"version": 1, "token": 977866050, "device_ms": 2560856, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.7413141}
+{"version": 1, "token": 977866050, "device_ms": 2560897, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.7815902}
+{"version": 1, "token": 977866050, "device_ms": 2560908, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.7955667}
+{"version": 1, "token": 977866050, "device_ms": 2560945, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.8298775}
+{"version": 1, "token": 977866050, "device_ms": 2560986, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.8707971}
+{"version": 1, "token": 977866050, "device_ms": 2561014, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.9002148}
+{"version": 1, "token": 977866050, "device_ms": 2561039, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.9235909}
+{"version": 1, "token": 977866050, "device_ms": 2561080, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380468.9650618}
+{"version": 1, "token": 977866050, "device_ms": 2561117, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.0025236}
+{"version": 1, "token": 977866050, "device_ms": 2561157, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.0417023}
+{"version": 1, "token": 977866050, "device_ms": 2561168, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.0532048}
+{"version": 1, "token": 977866050, "device_ms": 2561210, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.098621}
+{"version": 1, "token": 977866050, "device_ms": 2561245, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.1305092}
+{"version": 1, "token": 977866050, "device_ms": 2561288, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.172803}
+{"version": 1, "token": 977866050, "device_ms": 2561314, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.1994097}
+{"version": 1, "token": 977866050, "device_ms": 2561338, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.2285955}
+{"version": 1, "token": 977866050, "device_ms": 2561378, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.2633244}
+{"version": 1, "token": 977866050, "device_ms": 2561417, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.3106075}
+{"version": 1, "token": 977866050, "device_ms": 2561456, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.3411757}
+{"version": 1, "token": 977866050, "device_ms": 2561468, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.3529238}
+{"version": 1, "token": 977866050, "device_ms": 2561507, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.3918588}
+{"version": 1, "token": 977866050, "device_ms": 2561548, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.4340099}
+{"version": 1, "token": 977866050, "device_ms": 2561589, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.473692}
+{"version": 1, "token": 977866050, "device_ms": 2561600, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.4851299}
+{"version": 1, "token": 977866050, "device_ms": 2561636, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.5212751}
+{"version": 1, "token": 977866050, "device_ms": 2561663, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.5496561}
+{"version": 1, "token": 977866050, "device_ms": 2561702, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.5872662}
+{"version": 1, "token": 977866050, "device_ms": 2561736, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.6212299}
+{"version": 1, "token": 977866050, "device_ms": 2561777, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.6617853}
+{"version": 1, "token": 977866050, "device_ms": 2561818, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.7234796}
+{"version": 1, "token": 977866050, "device_ms": 2561832, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.7235259}
+{"version": 1, "token": 977866050, "device_ms": 2561869, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.7754319}
+{"version": 1, "token": 977866050, "device_ms": 2561908, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.8265153}
+{"version": 1, "token": 977866050, "device_ms": 2561953, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.8576722}
+{"version": 1, "token": 977866050, "device_ms": 2561968, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.8577636}
+{"version": 1, "token": 977866050, "device_ms": 2561996, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.8920293}
+{"version": 1, "token": 977866050, "device_ms": 2562040, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.9252133}
+{"version": 1, "token": 977866050, "device_ms": 2562077, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380469.9618603}
+{"version": 1, "token": 977866050, "device_ms": 2562116, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.0008689}
+{"version": 1, "token": 977866050, "device_ms": 2562128, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.0240097}
+{"version": 1, "token": 977866050, "device_ms": 2562168, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.0528658}
+{"version": 1, "token": 977866050, "device_ms": 2562205, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.0931222}
+{"version": 1, "token": 977866050, "device_ms": 2562238, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.1227332}
+{"version": 1, "token": 977866050, "device_ms": 2562276, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.1613835}
+{"version": 1, "token": 977866050, "device_ms": 2562302, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.187299}
+{"version": 1, "token": 977866050, "device_ms": 2562328, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.2127019}
+{"version": 1, "token": 977866050, "device_ms": 2562367, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.2578389}
+{"version": 1, "token": 977866050, "device_ms": 2562407, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.2914403}
+{"version": 1, "token": 977866050, "device_ms": 2562449, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.3338435}
+{"version": 1, "token": 977866050, "device_ms": 2562460, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.3526706}
+{"version": 1, "token": 977866050, "device_ms": 2562496, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.3834201}
+{"version": 1, "token": 977866050, "device_ms": 2562538, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.4353257}
+{"version": 1, "token": 977866050, "device_ms": 2562577, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.4623019}
+{"version": 1, "token": 977866050, "device_ms": 2562589, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.4759956}
+{"version": 1, "token": 977866050, "device_ms": 2562629, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.5134716}
+{"version": 1, "token": 977866050, "device_ms": 2562669, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.5590584}
+{"version": 1, "token": 977866050, "device_ms": 2562704, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.5922806}
+{"version": 1, "token": 977866050, "device_ms": 2562750, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.6404737}
+{"version": 1, "token": 977866050, "device_ms": 2562763, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.6473319}
+{"version": 1, "token": 977866050, "device_ms": 2562796, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.6824191}
+{"version": 1, "token": 977866050, "device_ms": 2562838, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.7227706}
+{"version": 1, "token": 977866050, "device_ms": 2562876, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.764099}
+{"version": 1, "token": 977866050, "device_ms": 2562889, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.7736306}
+{"version": 1, "token": 977866050, "device_ms": 2562928, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.8156937}
+{"version": 1, "token": 977866050, "device_ms": 2562955, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.8453934}
+{"version": 1, "token": 977866050, "device_ms": 2562992, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.8770256}
+{"version": 1, "token": 977866050, "device_ms": 2563021, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.9058463}
+{"version": 1, "token": 977866050, "device_ms": 2563057, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.9449674}
+{"version": 1, "token": 977866050, "device_ms": 2563099, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380470.9835638}
+{"version": 1, "token": 977866050, "device_ms": 2563136, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.020713}
+{"version": 1, "token": 977866050, "device_ms": 2563179, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.0639935}
+{"version": 1, "token": 977866050, "device_ms": 2563191, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.0755322}
+{"version": 1, "token": 977866050, "device_ms": 2563217, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.1022363}
+{"version": 1, "token": 977866050, "device_ms": 2563253, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.13754}
+{"version": 1, "token": 977866050, "device_ms": 2563289, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.1735233}
+{"version": 1, "token": 977866050, "device_ms": 2563326, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.210751}
+{"version": 1, "token": 977866050, "device_ms": 2563369, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.2553231}
+{"version": 1, "token": 977866050, "device_ms": 2563380, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.2646323}
+{"version": 1, "token": 977866050, "device_ms": 2563416, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.3039395}
+{"version": 1, "token": 977866050, "device_ms": 2563458, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.3426558}
+{"version": 1, "token": 977866050, "device_ms": 2563497, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.3814912}
+{"version": 1, "token": 977866050, "device_ms": 2563524, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.4121438}
+{"version": 1, "token": 977866050, "device_ms": 2563550, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.4344337}
+{"version": 1, "token": 977866050, "device_ms": 2563587, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.4716397}
+{"version": 1, "token": 977866050, "device_ms": 2563628, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.5130517}
+{"version": 1, "token": 977866050, "device_ms": 2563670, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.5620758}
+{"version": 1, "token": 977866050, "device_ms": 2563684, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.5687897}
+{"version": 1, "token": 977866050, "device_ms": 2563716, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.6014855}
+{"version": 1, "token": 977866050, "device_ms": 2563758, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.6461327}
+{"version": 1, "token": 977866050, "device_ms": 2563799, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.6844785}
+{"version": 1, "token": 977866050, "device_ms": 2563811, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.6958806}
+{"version": 1, "token": 977866050, "device_ms": 2563847, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.7349126}
+{"version": 1, "token": 977866050, "device_ms": 2563876, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.767225}
+{"version": 1, "token": 977866050, "device_ms": 2563915, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.7995664}
+{"version": 1, "token": 977866050, "device_ms": 2563942, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.8268807}
+{"version": 1, "token": 977866050, "device_ms": 2563976, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.8688593}
+{"version": 1, "token": 977866050, "device_ms": 2564020, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.9045806}
+{"version": 1, "token": 977866050, "device_ms": 2564054, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.9395418}
+{"version": 1, "token": 977866050, "device_ms": 2564096, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.9807408}
+{"version": 1, "token": 977866050, "device_ms": 2564107, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380471.9921007}
+{"version": 1, "token": 977866050, "device_ms": 2564148, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.0329025}
+{"version": 1, "token": 977866050, "device_ms": 2564174, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.0590863}
+{"version": 1, "token": 977866050, "device_ms": 2564214, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.1022146}
+{"version": 1, "token": 977866050, "device_ms": 2564246, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.131081}
+{"version": 1, "token": 977866050, "device_ms": 2564291, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.1759719}
+{"version": 1, "token": 977866050, "device_ms": 2564326, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.2109236}
+{"version": 1, "token": 977866050, "device_ms": 2564337, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.2236681}
+{"version": 1, "token": 977866050, "device_ms": 2564376, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.2610438}
+{"version": 1, "token": 977866050, "device_ms": 2564414, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.2987093}
+{"version": 1, "token": 977866050, "device_ms": 2564445, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.3366444}
+{"version": 1, "token": 977866050, "device_ms": 2564476, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.3656189}
+{"version": 1, "token": 977866050, "device_ms": 2564500, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.3866499}
+{"version": 1, "token": 977866050, "device_ms": 2564536, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.4206615}
+{"version": 1, "token": 977866050, "device_ms": 2564581, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.4689258}
+{"version": 1, "token": 977866050, "device_ms": 2564609, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.4951156}
+{"version": 1, "token": 977866050, "device_ms": 2564649, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.5336486}
+{"version": 1, "token": 977866050, "device_ms": 2564687, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.5720757}
+{"version": 1, "token": 977866050, "device_ms": 2564699, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.5838025}
+{"version": 1, "token": 977866050, "device_ms": 2564739, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.623796}
+{"version": 1, "token": 977866050, "device_ms": 2564778, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.6631754}
+{"version": 1, "token": 977866050, "device_ms": 2564818, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.7026404}
+{"version": 1, "token": 977866050, "device_ms": 2564857, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.7439753}
+{"version": 1, "token": 977866050, "device_ms": 2564869, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.7580991}
+{"version": 1, "token": 977866050, "device_ms": 2564907, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.7919824}
+{"version": 1, "token": 977866050, "device_ms": 2564949, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.8340778}
+{"version": 1, "token": 977866050, "device_ms": 2564986, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.8733471}
+{"version": 1, "token": 977866050, "device_ms": 2564998, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.8927163}
+{"version": 1, "token": 977866050, "device_ms": 2565038, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.9229613}
+{"version": 1, "token": 977866050, "device_ms": 2565065, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.9498204}
+{"version": 1, "token": 977866050, "device_ms": 2565102, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380472.9932675}
+{"version": 1, "token": 977866050, "device_ms": 2565131, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.0163455}
+{"version": 1, "token": 977866050, "device_ms": 2565166, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.052803}
+{"version": 1, "token": 977866050, "device_ms": 2565206, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.0961491}
+{"version": 1, "token": 977866050, "device_ms": 2565246, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.1310733}
+{"version": 1, "token": 977866050, "device_ms": 2565288, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.1743304}
+{"version": 1, "token": 977866050, "device_ms": 2565301, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.1859325}
+{"version": 1, "token": 977866050, "device_ms": 2565328, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.2128865}
+{"version": 1, "token": 977866050, "device_ms": 2565366, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.2507563}
+{"version": 1, "token": 977866050, "device_ms": 2565391, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.2768376}
+{"version": 1, "token": 977866050, "device_ms": 2565427, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.3120148}
+{"version": 1, "token": 977866050, "device_ms": 2565469, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.3586975}
+{"version": 1, "token": 977866050, "device_ms": 2565507, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.4021417}
+{"version": 1, "token": 977866050, "device_ms": 2565548, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.4372754}
+{"version": 1, "token": 977866050, "device_ms": 2565561, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.4497482}
+{"version": 1, "token": 977866050, "device_ms": 2565594, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.479113}
+{"version": 1, "token": 977866050, "device_ms": 2565632, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.5171106}
+{"version": 1, "token": 977866050, "device_ms": 2565666, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.5518147}
+{"version": 1, "token": 977866050, "device_ms": 2565706, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.5909314}
+{"version": 1, "token": 977866050, "device_ms": 2565744, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.6296598}
+{"version": 1, "token": 977866050, "device_ms": 2565755, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.6398425}
+{"version": 1, "token": 977866050, "device_ms": 2565797, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.6821021}
+{"version": 1, "token": 977866050, "device_ms": 2565839, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.723922}
+{"version": 1, "token": 977866050, "device_ms": 2565876, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.7708131}
+{"version": 1, "token": 977866050, "device_ms": 2565891, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.7834939}
+{"version": 1, "token": 977866050, "device_ms": 2565919, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.8166323}
+{"version": 1, "token": 977866050, "device_ms": 2565976, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.8653266}
+{"version": 1, "token": 977866050, "device_ms": 2565989, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.8740787}
+{"version": 1, "token": 977866050, "device_ms": 2566026, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.9160734}
+{"version": 1, "token": 977866050, "device_ms": 2566068, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.9524534}
+{"version": 1, "token": 977866050, "device_ms": 2566106, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380473.9908189}
+{"version": 1, "token": 977866050, "device_ms": 2566136, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.0207432}
+{"version": 1, "token": 977866050, "device_ms": 2566177, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.0619042}
+{"version": 1, "token": 977866050, "device_ms": 2566188, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.0732246}
+{"version": 1, "token": 977866050, "device_ms": 2566228, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.1179358}
+{"version": 1, "token": 977866050, "device_ms": 2566257, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.1417563}
+{"version": 1, "token": 977866050, "device_ms": 2566290, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.1752278}
+{"version": 1, "token": 977866050, "device_ms": 2566316, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.2013233}
+{"version": 1, "token": 977866050, "device_ms": 2566356, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.2432814}
+{"version": 1, "token": 977866050, "device_ms": 2566398, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.2829889}
+{"version": 1, "token": 977866050, "device_ms": 2566437, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.3281682}
+{"version": 1, "token": 977866050, "device_ms": 2566448, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.3327527}
+{"version": 1, "token": 977866050, "device_ms": 2566486, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.3810889}
+{"version": 1, "token": 977866050, "device_ms": 2566528, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.4309377}
+{"version": 1, "token": 977866050, "device_ms": 2566558, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.4547998}
+{"version": 1, "token": 977866050, "device_ms": 2566585, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.4733441}
+{"version": 1, "token": 977866050, "device_ms": 2566626, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.5159216}
+{"version": 1, "token": 977866050, "device_ms": 2566667, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.5525571}
+{"version": 1, "token": 977866050, "device_ms": 2566679, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.5638438}
+{"version": 1, "token": 977866050, "device_ms": 2566720, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.6054006}
+{"version": 1, "token": 977866050, "device_ms": 2566756, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.641493}
+{"version": 1, "token": 977866050, "device_ms": 2566797, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.6852152}
+{"version": 1, "token": 977866050, "device_ms": 2566812, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.7022585}
+{"version": 1, "token": 977866050, "device_ms": 2566846, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.7367998}
+{"version": 1, "token": 977866050, "device_ms": 2566886, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.7708978}
+{"version": 1, "token": 977866050, "device_ms": 2566927, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.8116685}
+{"version": 1, "token": 977866050, "device_ms": 2566966, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.8534187}
+{"version": 1, "token": 977866050, "device_ms": 2566978, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.8641806}
+{"version": 1, "token": 977866050, "device_ms": 2567018, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.9084684}
+{"version": 1, "token": 977866050, "device_ms": 2567057, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.944132}
+{"version": 1, "token": 977866050, "device_ms": 2567094, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380474.9791811}
+{"version": 1, "token": 977866050, "device_ms": 2567128, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.0134007}
+{"version": 1, "token": 977866050, "device_ms": 2567167, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.0517377}
+{"version": 1, "token": 977866050, "device_ms": 2567178, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.063452}
+{"version": 1, "token": 977866050, "device_ms": 2567208, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.0924705}
+{"version": 1, "token": 977866050, "device_ms": 2567244, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.1284242}
+{"version": 1, "token": 977866050, "device_ms": 2567280, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.1649656}
+{"version": 1, "token": 977866050, "device_ms": 2567316, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.201166}
+{"version": 1, "token": 977866050, "device_ms": 2567356, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.244513}
+{"version": 1, "token": 977866050, "device_ms": 2567393, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.2781534}
+{"version": 1, "token": 977866050, "device_ms": 2567405, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.2895291}
+{"version": 1, "token": 977866050, "device_ms": 2567453, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.3471253}
+{"version": 1, "token": 977866050, "device_ms": 2567481, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.3653171}
+{"version": 1, "token": 977866050, "device_ms": 2567505, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.3895839}
+{"version": 1, "token": 977866050, "device_ms": 2567538, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.4232394}
+{"version": 1, "token": 977866050, "device_ms": 2567577, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.4613727}
+{"version": 1, "token": 977866050, "device_ms": 2567613, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.4988082}
+{"version": 1, "token": 977866050, "device_ms": 2567646, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.5308693}
+{"version": 1, "token": 977866050, "device_ms": 2567687, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.5749409}
+{"version": 1, "token": 977866050, "device_ms": 2567723, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.6112976}
+{"version": 1, "token": 977866050, "device_ms": 2567736, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.6257839}
+{"version": 1, "token": 977866050, "device_ms": 2567775, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.6595484}
+{"version": 1, "token": 977866050, "device_ms": 2567806, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.6911354}
+{"version": 1, "token": 977866050, "device_ms": 2567846, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.7312038}
+{"version": 1, "token": 977866050, "device_ms": 2567885, "origin_ms": 2558731, "phase": 4, "events": [[1, 0, 0], [2, 0, 1756], [6, 0, 1756]], "received_monotonic": 380475.7696338}

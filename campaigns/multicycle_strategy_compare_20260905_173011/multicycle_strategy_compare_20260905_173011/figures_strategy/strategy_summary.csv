@@ -1,0 +1,2 @@
+candidate_id,strategy,cycle_count,complete_cycle_count,mean_speed_m_s,mean_speed_cv,distance_m,distance_cv,duration_s,duration_cv,cot_j_kg_m,cot_cv,period_error_s,abs_lateral_drift_m
+T0142-HF24-B20-C15,time_switch,20,20,0.141534316223001,0.0655433795173823,0.4998868439879585,0.06573542886348806,3.531864245000179,0.0024321731646872974,8.940993211765734,0.08031321071735155,0.031864245000178926,0.06861624515758044

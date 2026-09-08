@@ -1,0 +1,21 @@
+run_id,schedule_id,candidate_id,strategy,freq,amp,cycle_start_speed_Ui,speed_switch_Uf,speed_switch_Ui,time_burst_beats,time_burst_duration_s,time_coast_s,target_cycles_N,startup_freq,startup_amp,startup_target_speed,startup_speed_source,notes
+R01-F24_time_switch,R01-F24,F24,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,2.35,2,2.4,0.46,0.24,fd,formal round 1; source T0134W4
+R01-F18_time_switch,R01-F18,F18,time_switch,1.8,0.46,0.242,0.284,0.242,2,0.99,1.75,2,2.4,0.46,0.242,fd,formal round 1; source T0051W4
+R01-F30_time_switch,R01-F30,F30,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.35,2,2.4,0.46,0.225,fd,formal round 1; source T0060W4
+R01-F21_time_switch,R01-F21,F21,time_switch,2.1,0.46,0.241,0.303,0.241,2,0.879356,1.901,2,2.4,0.46,0.241,fd,formal round 1; source C21
+R02-F21_time_switch,R02-F21,F21,time_switch,2.1,0.46,0.241,0.303,0.241,2,0.879356,1.901,2,2.4,0.46,0.241,fd,formal round 2; source C21
+R02-F24_time_switch,R02-F24,F24,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,2.35,2,2.4,0.46,0.24,fd,formal round 2; source T0134W4
+R02-F18_time_switch,R02-F18,F18,time_switch,1.8,0.46,0.242,0.284,0.242,2,0.99,1.75,2,2.4,0.46,0.242,fd,formal round 2; source T0051W4
+R02-F30_time_switch,R02-F30,F30,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.35,2,2.4,0.46,0.225,fd,formal round 2; source T0060W4
+R03-F30_time_switch,R03-F30,F30,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.35,2,2.4,0.46,0.225,fd,formal round 3; source T0060W4
+R03-F21_time_switch,R03-F21,F21,time_switch,2.1,0.46,0.241,0.303,0.241,2,0.879356,1.901,2,2.4,0.46,0.241,fd,formal round 3; source C21
+R03-F24_time_switch,R03-F24,F24,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,2.35,2,2.4,0.46,0.24,fd,formal round 3; source T0134W4
+R03-F18_time_switch,R03-F18,F18,time_switch,1.8,0.46,0.242,0.284,0.242,2,0.99,1.75,2,2.4,0.46,0.242,fd,formal round 3; source T0051W4
+R04-F18_time_switch,R04-F18,F18,time_switch,1.8,0.46,0.242,0.284,0.242,2,0.99,1.75,2,2.4,0.46,0.242,fd,formal round 4; source T0051W4
+R04-F30_time_switch,R04-F30,F30,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.35,2,2.4,0.46,0.225,fd,formal round 4; source T0060W4
+R04-F21_time_switch,R04-F21,F21,time_switch,2.1,0.46,0.241,0.303,0.241,2,0.879356,1.901,2,2.4,0.46,0.241,fd,formal round 4; source C21
+R04-F24_time_switch,R04-F24,F24,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,2.35,2,2.4,0.46,0.24,fd,formal round 4; source T0134W4
+R05-F24_time_switch,R05-F24,F24,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,2.35,2,2.4,0.46,0.24,fd,formal round 5; source T0134W4
+R05-F21_time_switch,R05-F21,F21,time_switch,2.1,0.46,0.241,0.303,0.241,2,0.879356,1.901,2,2.4,0.46,0.241,fd,formal round 5; source C21
+R05-F30_time_switch,R05-F30,F30,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.35,2,2.4,0.46,0.225,fd,formal round 5; source T0060W4
+R05-F18_time_switch,R05-F18,F18,time_switch,1.8,0.46,0.242,0.284,0.242,2,0.99,1.75,2,2.4,0.46,0.242,fd,formal round 5; source T0051W4

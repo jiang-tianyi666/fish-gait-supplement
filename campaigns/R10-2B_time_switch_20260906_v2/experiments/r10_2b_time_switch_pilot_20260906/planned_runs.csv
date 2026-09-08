@@ -1,0 +1,5 @@
+run_id,candidate_id,strategy,freq,amp,cycle_start_speed_Ui,speed_switch_Uf,speed_switch_Ui,time_burst_beats,time_burst_duration_s,time_coast_s,target_cycles_N,startup_freq,startup_amp,startup_target_speed,startup_speed_source,notes
+R102B-TS-F24_time_switch,R102B-TS-F24,time_switch,2.4,0.46,0.24,0.298,0.24,2,0.833333,1.976,2,2.4,0.46,0.24,fd,source T0134W4; R10-2B pilot; fixed time
+R102B-TS-F18_time_switch,R102B-TS-F18,time_switch,1.8,0.46,0.242,0.284,0.242,2,0.99,1.228,2,2.4,0.46,0.242,fd,source T0051W4; R10-2B pilot; fixed time
+R102B-TS-F30_time_switch,R102B-TS-F30,time_switch,3.0,0.46,0.225,0.283,0.225,3,0.868,2.141,2,2.4,0.46,0.225,fd,source T0060W4; R10-2B pilot; fixed time
+R102B-TS-F21_time_switch,R102B-TS-F21,time_switch,2.1,0.46,0.241,0.303,0.241,2,0.879356,1.901,2,2.4,0.46,0.241,fd,source C21; R10-2B pilot; fixed time
