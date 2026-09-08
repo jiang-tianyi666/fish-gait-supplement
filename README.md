@@ -28,6 +28,9 @@ derivation/
                                    law, quadratic-drag coast, cycle concatenation,
                                    CoT with idle power, drag ratio
   symbols.md                       complete symbol table (Reviewer 7)
+  inputs_outputs.md                what a trial records, what the robot takes in,
+                                   what the model takes in and returns, and what
+                                   (nothing) is purely theoretical (Reviewer 7)
 
 experiment/scripts/
   unified_metrics.py               THE data-reduction convention. Distance is net
