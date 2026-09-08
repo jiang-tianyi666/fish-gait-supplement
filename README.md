@@ -95,5 +95,13 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 | Fig. 6 envelope vs windows | `make_paper_figures.py` |
 | Fig. 7 multi-cycle validation | `make_multicycle_paper_figure.py` |
 
-`make_int_vs_cont_raw_figure.py` and `make_convention_audit_figure.py` produce the
-supporting figures used in the author's response.
+### Figures in the author's response
+
+| Response | Script |
+|---|---|
+| Fig. 1 intermittent vs continuous, every converged measurement | `make_int_vs_cont_raw_figure.py` |
+| Fig. 2 same-speed neighbourhood, scatter, and all four analysis cuts | `make_r102b_result_figure.py` |
+
+`make_convention_audit_figure.py` produces the supporting figure for the
+data-reduction correction, and `make_frontier_band.py` regenerates the
+inter-trial band drawn in Fig. 6 of the letter.
