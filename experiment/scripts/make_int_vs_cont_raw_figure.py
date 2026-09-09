@@ -78,14 +78,29 @@ cont_at = lambda u: np.exp(aa) * np.asarray(u) ** bb
 
 # ---- intermittent, converged cycles only ----------------------------------
 INT = []
-for g, f, fn in [('1', 2.7, 'R140_rep01_215707.npz'), ('2', 2.7, 'R170_rep01_215910.npz'),
-                 ('3', 2.7, 'R200_rep01_220048.npz'), ('4', 2.4, 'R250_rep01_220159.npz'),
-                 ('5', 2.4, 'R285_rep01_220304.npz'), ('6', 2.4, 'R320_rep01_220437.npz')]:
-    t, s, P, ok, d = load(os.path.join(SUB, fn))
-    tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
-    w = window(t, s, P, ok, tro[0], tro[1])
-    INT.append(dict(fam='closed-loop optimal gaits', f=f, n=1,
-                    U=w['Ubar'], C=w['cot'], sd=0.0, pts=[(w['Ubar'], w['cot'])]))
+# every trough-to-trough cycle of every repeat run of each closed-loop gait
+for g, f, pref in [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
+                   ('4', 2.4, 'R250'), ('5', 2.4, 'R285'), ('6', 2.4, 'R320')]:
+    keep = []
+    for fn in sorted(x for x in os.listdir(SUB)
+                     if x.startswith(pref) and x.endswith('.npz')):
+        t, s, P, ok, d = load(os.path.join(SUB, fn))
+        v = np.asarray(d['speed'], float)
+        tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+        for i in range(len(tro) - 1):
+            w = window(t, s, P, ok, tro[i], tro[i + 1])
+            if w is None:
+                continue
+            clo = 100 * (np.interp(tro[i + 1], t, v) / np.interp(tro[i], t, v) - 1)
+            if abs(clo) <= 5:
+                keep.append(w)
+    if not keep:
+        continue
+    Cs = np.array([w['cot'] for w in keep])
+    INT.append(dict(fam='closed-loop optimal gaits', f=f, n=len(keep),
+                    U=float(np.mean([w['Ubar'] for w in keep])), C=float(Cs.mean()),
+                    sd=float(Cs.std(ddof=1)) if len(Cs) > 1 else 0.0,
+                    pts=[(w['Ubar'], w['cot']) for w in keep]))
 
 for lab, pat in [('T0142', '*173011'), ('C21', '*161036'), ('C23', '*161459')]:
     keep, fq = [], None

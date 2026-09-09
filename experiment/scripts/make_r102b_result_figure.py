@@ -42,7 +42,7 @@ figstyle.apply_style(base=7.0)
 C = figstyle.PALETTE
 REV = _os.path.join(_ROOT, 'campaigns')
 if not _os.path.isdir(REV):
-    REV = _os.path.join(_ROOT, '审稿意见')
+    REV = _os.path.join(_ROOT, 'campaigns')
 OUT = _os.path.join(_ROOT, 'experiment', 'outputs')
 P = dict((f, (U, t)) for f, U, t in load_freq_params())
 

@@ -51,16 +51,15 @@ OUT  = os.path.join(ROOT, 'experiment/outputs')
 WIN  = os.path.join(OUT, 'windows_trial0_integerbeat.npz')
 FRONT = os.path.join(OUT, 'cot_frontier_trial0.npz')
 M_FISH = 0.95716
-# measured real-robot validation runs (representative reps): one clean
-# trough-to-trough intermittent cycle each -> (mean speed, CoT).
-MEAS = [
-    ('experiment/raw_data_closed_loop', 'R140_rep01_215707.npz'),   # 6 clean closed-loop gaits,
-    ('experiment/raw_data_closed_loop', 'R170_rep01_215910.npz'),   # one trough-to-trough cycle each,
-    ('experiment/raw_data_closed_loop', 'R200_rep01_220048.npz'),   # spanning 0.14-0.32 m/s
-    ('experiment/raw_data_closed_loop', 'R250_rep01_220159.npz'),
-    ('experiment/raw_data_closed_loop', 'R285_rep01_220304.npz'),
-    ('experiment/raw_data_closed_loop', 'R320_rep01_220437.npz'),
-]
+# Measured real-robot validation runs: SIX closed-loop gaits, every repeat run and
+# every trough-to-trough cycle within it.  Reporting one hand-picked cycle per gait
+# would report the best repeat; the whole set is used instead, and cycles whose
+# speed fails to close within 5% (the tank truncates the last cycle of a long run)
+# are excluded by the same criterion used everywhere else in the letter.
+MEAS_DIR = 'experiment/raw_data_closed_loop'
+MEAS_GAITS = [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
+              ('4', 2.4, 'R250'), ('5', 2.4, 'R285'), ('6', 2.4, 'R320')]
+CLOSURE_TOL = 5.0                 # percent, as in Sec. III-D
 
 
 def _Ui(d):
@@ -85,19 +84,47 @@ def _troughs(d):
     return (cr[0], cr[1]) if len(cr) >= 2 else (None, None)
 
 
-def measured_points():
+def gait_cycles(prefix):
+    """Every trough-to-trough cycle of every repeat run of one gait.
+
+    Returns a list of dicts with the paper's Table I convention: distance is the
+    2-D path length, energy the integral of the raw power channel, U_i and U_f
+    the cycle's minimum and maximum speed."""
     out = []
-    for sub, fn in MEAS:
-        d = np.load(os.path.join(ROOT, sub, fn), allow_pickle=True)
-        t1, t2 = _troughs(d)
-        if t1 is None:
+    d0 = os.path.join(ROOT, MEAS_DIR)
+    for fn in sorted(f for f in os.listdir(d0) if f.startswith(prefix)
+                     and f.endswith('.npz')):
+        d = np.load(os.path.join(d0, fn), allow_pickle=True)
+        t = np.asarray(d['t'], float); P = np.asarray(d['power'], float)
+        v = np.asarray(d['speed'], float)
+        pos = np.asarray(d['position_world'], float)
+        tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+        for i in range(len(tro) - 1):
+            t1, t2 = tro[i], tro[i + 1]
+            m = (t >= t1) & (t <= t2)
+            if m.sum() < 5:
+                continue
+            pk = pos[m]; pk = pk[np.isfinite(pk).all(1)]
+            dist = float(np.sum(np.hypot(np.diff(pk[:, 0]), np.diff(pk[:, 1]))))
+            E = float(trap(P[m], t[m]))
+            out.append(dict(run=fn, Ui=float(np.nanmin(v[m])), Uf=float(np.nanmax(v[m])),
+                            Ubar=dist / (t2 - t1), cot=E / (M_FISH * dist),
+                            clo=100 * (np.interp(t2, t, v) / np.interp(t1, t, v) - 1)))
+    return out
+
+
+def measured_points(converged_only=True):
+    """All measured cycles as (Ubar, CoT), plus the per-gait means."""
+    every, means = [], []
+    for _, _, pref in MEAS_GAITS:
+        cs = gait_cycles(pref)
+        keep = [c for c in cs if abs(c['clo']) <= CLOSURE_TOL] if converged_only else cs
+        if not keep:
             continue
-        t, P, pos = d['t'], d['power'], d['position_world']
-        m = (t >= t1) & (t <= t2)
-        E = trap(P[m], t[m]); pk = pos[m]
-        dist = np.sum(np.hypot(np.diff(pk[:, 0]), np.diff(pk[:, 1])))
-        out.append((dist / (t2 - t1), E / (M_FISH * dist)))
-    return np.array(out)
+        every += [(c['Ubar'], c['cot']) for c in keep]
+        means.append((float(np.mean([c['Ubar'] for c in keep])),
+                      float(np.mean([c['cot'] for c in keep]))))
+    return np.array(every), np.array(means)
 
 RHO, NU, SETTLE = 1000.0, 1e-6, 1.0
 RE_C = 1.5e5                      # tentative critical Reynolds number
@@ -254,10 +281,13 @@ def _fig_envelope_body():
     ax.plot(Ub_n, CoT_n, color=ENV_NOID, lw=1.2, ls=(0, (5, 2)), zorder=4)
     ax.plot(Ub_i, CoT_i, color=ENV_IDLE, lw=1.8, zorder=5)
 
-    # measured real-robot low-speed points (one clean trough-to-trough cycle each)
-    mp = measured_points()
-    ax.scatter(mp[:, 0], mp[:, 1], s=45, marker='*', c='#cc2222',
-               edgecolors='k', linewidths=0.5, zorder=6)
+    # every measured trough-to-trough cycle of the six closed-loop gaits, with
+    # the per-gait mean drawn on top
+    mp, mm = measured_points()
+    ax.scatter(mp[:, 0], mp[:, 1], s=26, marker='*', c='#f08a7a',
+               edgecolors='#cc2222', linewidths=0.35, zorder=6)
+    ax.scatter(mm[:, 0], mm[:, 1], s=52, marker='*', c='#cc2222',
+               edgecolors='k', linewidths=0.5, zorder=7)
 
     ax.set_xlabel(r'Mean speed $\bar U$ (m s$^{-1}$)')
     ax.set_ylabel(r'Cost of transport (J kg$^{-1}$ m$^{-1}$)')
@@ -270,12 +300,14 @@ def _fig_envelope_body():
                     label=r'Optimal, with $P_{\mathrm{idle}}$')
     h_noid = Line2D([], [], color=ENV_NOID, lw=1.2, ls=(0, (5, 2)),
                     label=r'Optimal, $P_{\mathrm{idle}}=0$')
+    h_cyc = Line2D([], [], marker='*', ls='none', mfc='#f08a7a', mec='#cc2222',
+                   mew=0.35, ms=5.5, label='Measured cycles (n=13)')
     h_meas = Line2D([], [], marker='*', ls='none', mfc='#cc2222', mec='k',
-                    mew=0.5, ms=7, label='Measured (real robot)')
+                    mew=0.5, ms=7, label='Per-gait mean (6 gaits)')
     from matplotlib.patches import Patch
     h_band = Patch(facecolor=ENV_IDLE, alpha=0.18,
                    label='Inter-trial IQR band')
-    ax.legend(handles=[proxy, h_idle, h_band, h_noid, h_meas], loc='upper right',
+    ax.legend(handles=[proxy, h_idle, h_band, h_noid, h_cyc, h_meas], loc='upper right',
               fontsize=5.6)
 
     # fixed geometry: same box top/bottom as save(); narrower right for colorbar
