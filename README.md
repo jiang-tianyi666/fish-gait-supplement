@@ -23,7 +23,9 @@ every figure in the letter and in the author's response.
 export FISH_ROOT=$(pwd)
 python experiment/scripts/rebuttal_tables.py     # every number in the response
 python experiment/scripts/optimize_cot.py        # analytic speed-CoT envelope
-python experiment/scripts/make_paper_figures.py  # the paper figures
+python experiment/scripts/make_paper_figures.py  # Fig. 6 of the letter
+python experiment/scripts/make_collapse_figures.py   # Fig. S1 (extended material)
+python experiment/scripts/make_sc_panels_R.py        # Fig. S2 (extended material)
 ```
 
 Requires Python ≥3.10 with `numpy`, `scipy`, `matplotlib`, `pandas`, `h5py`.
@@ -33,6 +35,13 @@ no path editing is needed.
 ## Layout
 
 ```
+SUPPLEMENTARY_GUIDE.pdf, .tex      START HERE: reader's guide (question -> file map,
+                                   campaigns, conventions, reproduction, figure index)
+EXTENDED_MATERIAL.pdf, .tex        everything cut from the letter for length:
+                                   nomenclature, Algorithm 2 (gait reconstruction
+                                   and grid search), eight-panel data collapse,
+                                   six single-cycle gaits + table, robot designs
+
 derivation/
   derivation.tex, derivation.pdf   full derivation: assumptions A1-A4, burst tanh
                                    law, quadratic-drag coast, cycle concatenation,
@@ -54,8 +63,11 @@ experiment/scripts/
   optimize_cot.py                  analytic optimal envelope, with and without
                                    idle power
   calibrate_idle_power.py          P_idle = 0.656 W from 249 trials
-  make_*.py                        one script per figure in the letter and in
-                                   the author's response
+  make_*.py                        one script per figure in the letter, in the
+                                   extended material and in the author's
+                                   response (index below)
+  servo_efficiency_routeA.py       air-vs-water burst-energy decomposition
+                                   (used by make_air_vs_water_figure.py)
   figstyle.py                      shared matplotlib style
 
 experiment/burst_coast/phase_a_grid_20260420/raw_data/
@@ -106,9 +118,9 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 |---|---|
 | Fig. 1 concept | `make_concept_figure.py` |
 | Fig. 2 platform | photograph, not generated |
-| Fig. 3 characterization (a–d) | `make_fish_grid_figures.py`, `make_power_cd_figures.py` |
+| Fig. 3 characterization (a–d) and its shared key `fig_char_legend` | `make_fish_grid_figures.py` |
 | Fig. 4 data collapse | `make_collapse_merged_figure.py` |
-| Fig. 5 power / C_D–Re / duty | `make_power_cd_figures.py` |
+| Fig. 5 power / C_D–Re (symbols as in Fig. 3) / duty | `make_power_cd_figures.py` |
 | Fig. 6 envelope vs windows | `make_paper_figures.py` |
 | Fig. 7 multi-cycle validation | `make_multicycle_paper_figure.py` |
 
@@ -123,11 +135,11 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 
 | Response | Script |
 |---|---|
-| Fig. 1 intermittent vs continuous, every converged measurement | `make_int_vs_cont_raw_figure.py` |
-| Fig. 2 same-speed neighbourhood, scatter, and all four analysis cuts | `make_r102b_result_figure.py` |
-| Fig. 3 how the optimal envelope is built (per-frequency curves, lower envelope, inter-trial band) | `make_envelope_construction_figure.py` |
-| Fig. 4 sensitivity of CoT to actuator vs hydrodynamic inputs; battery-to-water efficiency | `make_cot_sensitivity_figure.py` |
-| Fig. 5 same burst command in air and in water (actuator vs fluid load) | `make_air_vs_water_figure.py` |
+| Fig. R1 intermittent vs continuous, every converged measurement | `make_int_vs_cont_raw_figure.py` |
+| Fig. R2 same-speed neighbourhood, scatter, and all four analysis cuts | `make_r102b_result_figure.py` |
+| Fig. R3 how the optimal envelope is built (per-frequency curves, lower envelope, inter-trial band) | `make_envelope_construction_figure.py` |
+| Fig. R4 sensitivity of CoT to actuator vs hydrodynamic inputs; battery-to-water efficiency | `make_cot_sensitivity_figure.py` |
+| Fig. R5 same burst command, robot held in air vs held stationary in water | `make_air_vs_water_figure.py` |
 
 `make_convention_audit_figure.py` produces the supporting figure for the
 data-reduction correction, and `make_frontier_band.py` regenerates the
