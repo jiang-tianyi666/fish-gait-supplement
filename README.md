@@ -35,15 +35,15 @@ no path editing is needed.
 ## Layout
 
 ```
-SUPPLEMENTARY_GUIDE.pdf, .tex      START HERE: reader's guide (question -> file map,
+SUPPLEMENTARY_GUIDE.pdf            START HERE: reader's guide (question -> file map,
                                    campaigns, conventions, reproduction, figure index)
-EXTENDED_MATERIAL.pdf, .tex        everything cut from the letter for length:
+EXTENDED_MATERIAL.pdf              everything cut from the letter for length:
                                    nomenclature, Algorithm 2 (gait reconstruction
                                    and grid search), eight-panel data collapse,
                                    six single-cycle gaits + table, robot designs
 
 derivation/
-  derivation.tex, derivation.pdf   full derivation: assumptions A1-A4, burst tanh
+  derivation.pdf                   full derivation: assumptions A1-A4, burst tanh
                                    law, quadratic-drag coast, cycle concatenation,
                                    CoT with idle power, drag ratio
   symbols.md                       complete symbol table (Reviewer 7)

@@ -9,3 +9,4 @@ experiment/outputs/*
 *.aux
 *.log
 *.out
+*.tex
