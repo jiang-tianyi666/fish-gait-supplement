@@ -6,8 +6,12 @@ Anonymous supplement to an IEEE RA-L submission under double-anonymous review.
 reader's guide to everything here: which file answers which reviewer question,
 what each dataset and campaign is, the data-reduction conventions, and how every
 number in the letter and in the author's response is regenerated. Read it first,
-then [`EXTENDED_MATERIAL.pdf`](EXTENDED_MATERIAL.pdf) — the material written for
-the letter and removed only for length (nomenclature, the gait-reconstruction
+then [`EXTENDED_MATERIAL.pdf`](EXTENDED_MATERIAL.pdf) — the complete companion
+to the letter: the method worked through on the data (one raw trial; the
+reconstruction on it, measured against the model; designing a gait for a target
+speed and the predicted vs measured waveform; the full time histories of the
+sustained runs; continuous swimming at the same speed) plus everything written
+for the letter and removed only for length (nomenclature, the reconstruction
 algorithm, the eight-panel data collapse, the six single-cycle gaits, the fuller
 description of the two robot designs) — then `derivation/derivation.pdf` for the
 full derivation; the rest is data and code.
@@ -24,8 +28,9 @@ export FISH_ROOT=$(pwd)
 python experiment/scripts/rebuttal_tables.py     # every number in the response
 python experiment/scripts/optimize_cot.py        # analytic speed-CoT envelope
 python experiment/scripts/make_paper_figures.py  # Fig. 6 of the letter
-python experiment/scripts/make_collapse_figures.py   # Fig. S1 (extended material)
-python experiment/scripts/make_sc_panels_R.py        # Fig. S2 (extended material)
+python experiment/scripts/make_extended_material_figures.py  # Figs. S1-S6 (extended material)
+python experiment/scripts/make_collapse_figures.py   # Fig. S7 (extended material)
+python experiment/scripts/make_sc_panels_R.py        # Fig. S8 (extended material)
 ```
 
 Requires Python ≥3.10 with `numpy`, `scipy`, `matplotlib`, `pandas`, `h5py`.
@@ -37,10 +42,13 @@ no path editing is needed.
 ```
 SUPPLEMENTARY_GUIDE.pdf            START HERE: reader's guide (question -> file map,
                                    campaigns, conventions, reproduction, figure index)
-EXTENDED_MATERIAL.pdf              everything cut from the letter for length:
-                                   nomenclature, Algorithm 2 (gait reconstruction
-                                   and grid search), eight-panel data collapse,
-                                   six single-cycle gaits + table, robot designs
+EXTENDED_MATERIAL.pdf              Part A: the method worked through on the data
+                                   (raw trial -> reconstruction -> gait design ->
+                                   sustained execution -> continuous comparison);
+                                   Part B: everything cut from the letter for length
+                                   (nomenclature, Algorithm 2, eight-panel data
+                                   collapse, six single-cycle gaits + table, robot
+                                   designs)
 
 derivation/
   derivation.pdf                   full derivation: assumptions A1-A4, burst tanh
@@ -128,8 +136,9 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 
 | Extended | Script |
 |---|---|
-| Fig. S1 per-configuration data collapse, eight panels (Fig. 4 of the first submission) | `make_collapse_figures.py` |
-| Fig. S2 six single-cycle closed-loop gaits (Fig. 7 of the first submission) | `make_sc_panels_R.py` |
+| Figs. S1–S6 one raw trial; reconstruction on it vs model; gait design for 0.20 m/s; multi-cycle and closed-loop full records; continuous vs intermittent | `make_extended_material_figures.py` |
+| Fig. S7 per-configuration data collapse, eight panels (Fig. 4 of the first submission) | `make_collapse_figures.py` |
+| Fig. S8 six single-cycle closed-loop gaits (Fig. 7 of the first submission) | `make_sc_panels_R.py` |
 
 ### Figures in the author's response
 
