@@ -9,10 +9,10 @@ Three figures (scienceplots IEEE style):
   fig_cd_re       : drag coefficient vs Reynolds number, 4 comparison fish
                     C_D = 2 m /(rho A U_inf tau),  Re = U_inf L / nu.
 """
+import os
 import os as _os
 _ROOT = _os.environ.get('FISH_ROOT') or _os.path.dirname(_os.path.dirname(
     _os.path.dirname(_os.path.abspath(__file__))))
-import os
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -217,25 +217,28 @@ def fig_cdre():
     allRe = np.concatenate(allRe); allCd = np.concatenate(allCd)
 
     # two-segment power-law fit, split at Re_c (slope steepening)
-    for mlo in (allRe < RE_C, allRe >= RE_C):
+    for i, mlo in enumerate((allRe < RE_C, allRe >= RE_C)):
         p = np.polyfit(np.log10(allRe[mlo]), np.log10(allCd[mlo]), 1)
         xx = np.array([allRe[mlo].min(), allRe[mlo].max()])
         ax.plot(xx, 10 ** p[1] * xx ** p[0], '-', color=FIT_COLOR, lw=1.5, zorder=5)
-        xm = np.sqrt(xx[0] * xx[1])
-        ax.text(xm, 10 ** p[1] * xm ** p[0] * 1.4,
-                rf'$\propto Re^{{{p[0]:.1f}}}$', fontsize=6.5, ha='center',
-                color=FIT_COLOR)
-
-    # critical-Re band + line + label
-    ax.axvspan(RE_C * 0.85, RE_C * 1.15, color='0.8', alpha=0.4, lw=0)
-    ax.axvline(RE_C, color=FIT_COLOR, lw=0.7, ls=':')
-    ax.text(RE_C * 1.07, allCd.max() * 0.95, r'$Re_c\!\approx\!1.5\times10^5$',
-            fontsize=6.5, va='top', ha='left', color=FIT_COLOR)
+        # slope labels in the two empty corners (bottom-left for the low-Re
+        # segment, top-right for the high-Re one), off the cloud (AE)
+        ax.text(*((0.03, 0.04) if i == 0 else (0.97, 0.95)),
+                rf'$\propto Re^{{{p[0]:.1f}}}$', transform=ax.transAxes,
+                fontsize=6.5, ha='left' if i == 0 else 'right',
+                va='bottom' if i == 0 else 'top', color=FIT_COLOR)
 
     ax.set_xscale('log'); ax.set_yscale('log')
+
+    # critical-Re band + line; the value is given in the caption -- at this
+    # panel size a text label ran off the frame or sat on the data
+    ax.axvspan(RE_C * 0.85, RE_C * 1.15, color='0.8', alpha=0.4, lw=0)
+    ax.axvline(RE_C, color=FIT_COLOR, lw=0.7, ls=':')
+
     ax.set_xlabel(r'Reynolds number $Re = U_\infty L/\nu$')
     ax.set_ylabel(r'$C_D$')
-    ax.legend(fontsize=5.8, loc='lower left')
+    # no key: symbols are those of Fig. 3 (fig_char_legend); a four-entry legend
+    # at this panel size covered the data (AE)
     save(fig, 'fig_cd_re')
 
     for lab, mlo in [('Re<Re_c ', allRe < RE_C), ('Re>=Re_c', allRe >= RE_C)]:

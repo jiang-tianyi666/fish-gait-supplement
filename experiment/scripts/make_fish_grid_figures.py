@@ -16,10 +16,10 @@ Panels (each saved on its own):
     (3) tau               vs  Re        (Re = U_inf * L / nu)
     (4) CoT               vs  freq
 """
+import os
 import os as _os
 _ROOT = _os.environ.get('FISH_ROOT') or _os.path.dirname(_os.path.dirname(
     _os.path.dirname(_os.path.abspath(__file__))))
-import os
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -48,7 +48,7 @@ plt.rcParams.update({
     'legend.borderpad': 0.25, 'legend.labelspacing': 0.25,
 })
 
-TIANYI = _os.path.join(_ROOT, 'tau_re_data/tau_data.npz')
+TAU_NPZ = _os.path.join(_ROOT, 'tau_re_data/tau_data.npz')
 OUT    = _os.path.join(_ROOT, 'experiment/outputs')
 NU     = 1e-6            # m^2/s, kinematic viscosity of water
 
@@ -62,7 +62,7 @@ SETS = [
 
 
 def load():
-    d = np.load(TIANYI, allow_pickle=True)
+    d = np.load(TAU_NPZ, allow_pickle=True)
     out = []
     for pre, L, mk, lab in SETS:
         fk = pre + '__freq' if (pre + '__freq') in d.files else pre + '__startup_freq'
@@ -86,8 +86,25 @@ def scatter_fig(series, xkey, ykey, xlabel, ylabel, fname,
         ax.set_yscale('log')
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
-    ax.legend(fontsize=5.2)
+    # no per-panel key: at 1.71 in a four-entry legend covers ~40% of the axes
+    # and sat on the data (AE).  One shared strip (fig_char_legend) goes above
+    # the 2x2 grid in the paper instead.
     fig.subplots_adjust(left=0.205, right=0.97, top=0.945, bottom=0.255)
+    p = os.path.join(OUT, fname)
+    fig.savefig(p + '.pdf')
+    fig.savefig(p + '.png', dpi=600)
+    plt.close(fig)
+    print('wrote', fname + '.{pdf,png}')
+
+
+def legend_strip(series, fname='fig_char_legend'):
+    """Shared key for the 2x2 grid: one row, column width, no axes."""
+    from matplotlib.lines import Line2D
+    fig = plt.figure(figsize=(3.43, 0.16))
+    h = [Line2D([], [], marker=s['mk'], ms=4.0, mfc='none', mew=0.8, ls='none',
+                color=f'C{i}', label=s['lab']) for i, s in enumerate(series)]
+    fig.legend(handles=h, loc='center', ncol=4, fontsize=5.6, frameon=False,
+               columnspacing=1.2, handletextpad=0.4, borderaxespad=0)
     p = os.path.join(OUT, fname)
     fig.savefig(p + '.pdf')
     fig.savefig(p + '.png', dpi=600)
@@ -97,6 +114,7 @@ def scatter_fig(series, xkey, ykey, xlabel, ylabel, fname,
 
 def main():
     series = load()
+    legend_strip(series)
     # derived quantities
     for s in series:
         s['stride'] = s['U'] / s['f']

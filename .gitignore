@@ -6,3 +6,6 @@ experiment/outputs/*
 !experiment/outputs/cot_frontier_band.npz
 !experiment/outputs/windows_trial0_integerbeat.npz
 !experiment/outputs/windows_trial0_integerbeat.csv
+*.aux
+*.log
+*.out

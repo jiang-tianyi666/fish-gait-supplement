@@ -2,6 +2,13 @@
 
 Anonymous supplement to an IEEE RA-L submission under double-anonymous review.
 
+**Start with [`SUPPLEMENTARY_GUIDE.pdf`](SUPPLEMENTARY_GUIDE.pdf).** It is the
+reader's guide to everything here: which file answers which reviewer question,
+what each dataset and campaign is, the data-reduction conventions, and how every
+number in the letter and in the author's response is regenerated. Read it first,
+then `derivation/derivation.pdf` for the full derivation; the rest is data and
+code.
+
 Everything the letter could not fit inside the page limit: the full derivation,
 the symbol table, the calibration records, the replay archives from the
 validation campaigns, and the analysis code that regenerates every number and
@@ -44,7 +51,8 @@ experiment/scripts/
   optimize_cot.py                  analytic optimal envelope, with and without
                                    idle power
   calibrate_idle_power.py          P_idle = 0.656 W from 249 trials
-  make_*.py                        one script per figure in the letter
+  make_*.py                        one script per figure in the letter and in
+                                   the author's response
   figstyle.py                      shared matplotlib style
 
 experiment/burst_coast/phase_a_grid_20260420/raw_data/
@@ -64,6 +72,9 @@ campaigns/
   multicycle_strategy_compare_*/   multi-cycle replays, four consecutive cycles
   C21_/C23_/T0142_continuous_*/    speed-matched continuous baselines
   r10_2_fixed_replay_*/            fixed-timing replay archive
+  air_vs_water_20260630/           same burst command, robot held in air and
+                                   held stationary in water,
+                                   five frequencies x 3 repeats (R9-2)
 
 tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 ```
@@ -104,6 +115,9 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 |---|---|
 | Fig. 1 intermittent vs continuous, every converged measurement | `make_int_vs_cont_raw_figure.py` |
 | Fig. 2 same-speed neighbourhood, scatter, and all four analysis cuts | `make_r102b_result_figure.py` |
+| Fig. 3 how the optimal envelope is built (per-frequency curves, lower envelope, inter-trial band) | `make_envelope_construction_figure.py` |
+| Fig. 4 sensitivity of CoT to actuator vs hydrodynamic inputs; battery-to-water efficiency | `make_cot_sensitivity_figure.py` |
+| Fig. 5 same burst command in air and in water (actuator vs fluid load) | `make_air_vs_water_figure.py` |
 
 `make_convention_audit_figure.py` produces the supporting figure for the
 data-reduction correction, and `make_frontier_band.py` regenerates the

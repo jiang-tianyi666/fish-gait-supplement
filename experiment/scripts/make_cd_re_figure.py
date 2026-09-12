@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from figstyle import apply_style, save, panel_label, PALETTE
 import matplotlib.pyplot as plt
 
-TIANYI = _os.path.join(_ROOT, 'tau_re_data/tau_data.npz')
+TAU_NPZ = _os.path.join(_ROOT, 'tau_re_data/tau_data.npz')
 OUT    = _os.path.join(_ROOT, 'experiment/outputs')
 RHO    = 1000.0        # kg/m^3, water
 NU     = 1e-6          # m^2/s, kinematic viscosity of water
@@ -74,7 +74,7 @@ def load(d):
 
 def main():
     apply_style(base=8.0)
-    d = np.load(TIANYI, allow_pickle=True)
+    d = np.load(TAU_NPZ, allow_pickle=True)
     series = load(d)
     fig, (axA, axB) = plt.subplots(1, 2, figsize=(7.0, 3.1))
 
