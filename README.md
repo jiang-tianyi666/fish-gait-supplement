@@ -6,8 +6,11 @@ Anonymous supplement to an IEEE RA-L submission under double-anonymous review.
 reader's guide to everything here: which file answers which reviewer question,
 what each dataset and campaign is, the data-reduction conventions, and how every
 number in the letter and in the author's response is regenerated. Read it first,
-then `derivation/derivation.pdf` for the full derivation; the rest is data and
-code.
+then [`EXTENDED_MATERIAL.pdf`](EXTENDED_MATERIAL.pdf) — the material written for
+the letter and removed only for length (nomenclature, the gait-reconstruction
+algorithm, the eight-panel data collapse, the six single-cycle gaits, the fuller
+description of the two robot designs) — then `derivation/derivation.pdf` for the
+full derivation; the rest is data and code.
 
 Everything the letter could not fit inside the page limit: the full derivation,
 the symbol table, the calibration records, the replay archives from the
@@ -108,6 +111,13 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 | Fig. 5 power / C_D–Re / duty | `make_power_cd_figures.py` |
 | Fig. 6 envelope vs windows | `make_paper_figures.py` |
 | Fig. 7 multi-cycle validation | `make_multicycle_paper_figure.py` |
+
+### Figures in `EXTENDED_MATERIAL.pdf` (cut from the letter for length)
+
+| Extended | Script |
+|---|---|
+| Fig. S1 per-configuration data collapse, eight panels (Fig. 4 of the first submission) | `make_collapse_figures.py` |
+| Fig. S2 six single-cycle closed-loop gaits (Fig. 7 of the first submission) | `make_sc_panels_R.py` |
 
 ### Figures in the author's response
 
