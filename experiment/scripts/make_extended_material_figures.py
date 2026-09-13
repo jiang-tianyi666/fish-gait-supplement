@@ -18,8 +18,9 @@ in this repository with the same conventions as the letter.
                            measured closed-loop cycles run at those set-points
   fig_ext_multicycle_full  the complete time histories of the five multi-cycle
                            repeats behind Fig. 7 (four consecutive cycles)
-  fig_ext_closedloop_full  the complete time histories of every closed-loop run
-                           of the six gaits (the runs behind Table I / Fig. S2)
+  fig_ext_closedloop_full  the complete time history of one run of each of the
+                           six closed-loop gaits (the runs the single-cycle
+                           panels of Fig. S8 are cut from)
   fig_ext_continuous       continuous swimming at the same mean speed: how the
                            hold is run, its time history next to the intermittent
                            gait, and the CoT comparison
@@ -431,25 +432,33 @@ def fig_multicycle_full():
 
 
 # ----------------------------------------------------------------------------
+SC_RUNS = [('1', 'R140_rep01_215707.npz'), ('2', 'R170_rep01_215910.npz'),
+           ('3', 'R200_rep01_220048.npz'), ('4', 'R250_rep01_220159.npz'),
+           ('5', 'R285_rep01_220304.npz'), ('6', 'R320_rep01_220437.npz')]   # the runs of Fig. S8
+
+
 def fig_closedloop_full():
-    gaits = [('1', 'R140'), ('2', 'R170'), ('3', 'R200'), ('4', 'R250'), ('5', 'R285'), ('6', 'R320')]
+    """One complete run per gait: the run whose trough-to-trough cycle is the
+    single-cycle panel of Fig. S8 (gait 5 was recorded once; the other gaits'
+    further runs enter Table I of the letter and are in the archive)."""
     fig, axs = plt.subplots(6, 2, figsize=(7.16, 8.6), sharex='col')
     plt.subplots_adjust(left=0.075, right=0.985, bottom=0.05, top=0.965, hspace=0.18, wspace=0.2)
-    cmap = plt.get_cmap('viridis')
-    for i, (g, pre) in enumerate(gaits):
-        runs = closed_loop_cycles(pre)
-        for j, r in enumerate(runs):
-            col = cmap(j / max(len(runs) - 1, 1) * 0.8)
-            axs[i, 0].plot(r['t'], r['U'], '-', color=col, lw=0.8, label=f'run {j+1}')
-            axs[i, 1].plot(r['t'], r['P'], '-', color=col, lw=0.6)
-            for a in r['troughs']:
-                axs[i, 0].plot(a, np.interp(a, r['t'], r['U']), 'v', color=col, ms=3.5)
-        axs[i, 0].axhline(runs[0]['Ui'], color='0.5', lw=0.6, ls='--'); axs[i, 0].axhline(runs[0]['Uf'], color='0.5', lw=0.6, ls=':')
+    for i, (g, fn) in enumerate(SC_RUNS):
+        d = np.load(_os.path.join(CL, fn), allow_pickle=True)
+        t, U, P = np.asarray(d['t'], float), np.asarray(d['speed'], float), np.asarray(d['power'], float)
+        tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+        Ui, Uf, f = float(d['coast_trigger_speed_Ui']), float(d['burst_target_speed_Uf']), float(d['freq'])
+        for ax in axs[i]:
+            ax.axvspan(tro[0], tro[1], color='0.85', alpha=0.7, lw=0, zorder=0)
+        axs[i, 0].plot(t, U, '-', color=C['blue'], lw=0.9)
+        axs[i, 1].plot(t, P, '-', color=C['vermillion'], lw=0.7)
+        for a in tro:
+            axs[i, 0].plot(a, np.interp(a, t, U), 'v', color=C['ink'], ms=3.5)
+        axs[i, 0].axhline(Ui, color='0.5', lw=0.6, ls='--'); axs[i, 0].axhline(Uf, color='0.5', lw=0.6, ls=':')
         axs[i, 1].axhline(PCOAST, color=C['green'], lw=0.6, ls='--')
         axs[i, 0].set_ylabel(r'$U$ (m s$^{-1}$)', fontsize=6.5); axs[i, 1].set_ylabel('$P$ (W)', fontsize=6.5)
-        axs[i, 0].set_title(f"gait {g}: f = {runs[0]['f']} Hz, $U_i^*$ = {runs[0]['Ui']}, $U_f^*$ = {runs[0]['Uf']} "
-                            f"m/s, {len(runs)} run(s); triangles = troughs", loc='left', fontsize=6.4)
-        axs[i, 0].legend(loc='lower right', fontsize=5.4, ncol=len(runs))
+        axs[i, 0].set_title(f"gait {g}: f = {f} Hz, $U_i^*$ = {Ui}, $U_f^*$ = {Uf} m/s; "
+                            "shaded = the cycle of Fig. S8", loc='left', fontsize=6.4)
     axs[-1, 0].set_xlabel('time (s)'); axs[-1, 1].set_xlabel('time (s)')
     save(fig, 'fig_ext_closedloop_full')
 
