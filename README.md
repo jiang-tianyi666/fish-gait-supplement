@@ -129,6 +129,7 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 | Fig. 3 characterization (a–d) and its shared key `fig_char_legend` | `make_fish_grid_figures.py` |
 | Fig. 4 data collapse | `make_collapse_merged_figure.py` |
 | Fig. 5 power / C_D–Re (symbols as in Fig. 3) / duty | `make_power_cd_figures.py` |
+| (two-panel τ–Re / C_D–Re variant with the fifth, large-amplitude configuration; not in the letter) | `make_cd_re_figure.py` |
 | Fig. 6 envelope vs windows | `make_paper_figures.py` |
 | Fig. 7 multi-cycle validation | `make_multicycle_paper_figure.py` |
 
