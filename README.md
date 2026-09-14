@@ -125,7 +125,7 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 | Letter | Script |
 |---|---|
 | Fig. 1 concept | `make_concept_figure.py` |
-| Fig. 2 platform | photograph, not generated |
+| Fig. 2 platform (a, b) | photographs, not generated; full three-panel version with the tank/camera arrangement is Fig. S9 of `EXTENDED_MATERIAL.pdf` |
 | Fig. 3 characterization (a–d) and its shared key `fig_char_legend` | `make_fish_grid_figures.py` |
 | Fig. 4 data collapse | `make_collapse_merged_figure.py` |
 | Fig. 5 power / C_D–Re (symbols as in Fig. 3) / duty | `make_power_cd_figures.py` |
