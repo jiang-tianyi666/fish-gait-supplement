@@ -402,10 +402,22 @@ def fig_multicycle_full():
         axs[0].plot(t[ok], s[ok], '-', color=col, lw=0.9, label=f'repeat {i+1}')
         axs[1].plot(t, U, '-', color=col, lw=0.9)
         axs[2].plot(t, P, '-', color=col, lw=0.7, alpha=0.9)
-        for k, (a, b) in enumerate(zip(cb[:-1], cb[1:]), start=1):
-            w = window(t, s, P, ok, a, b)
-            clo = 100 * (np.interp(b, t, U) / np.interp(a, t, U) - 1)
-            per_cycle[k].append((w['Ubar'], w['cot'], clo))
+        # per-cycle metrics on the letter's convention (as rebuttal_tables.py and
+        # make_multicycle_paper_figure.py): a cycle runs from its burst start to
+        # the next cycle boundary, and closure is read on fd_speed, the signal
+        # the controller switches on.
+        fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
+        for k, t0 in sorted(ev['burst_start'].items()):
+            if k == 0:
+                continue
+            nx = [x for x in cb if x > t0 + 1e-6]
+            if not nx:
+                continue
+            w = window(t, s, P, ok, t0, nx[0])
+            if w is None:
+                continue
+            clo = 100 * (np.interp(nx[0], t, fd) / np.interp(t0, t, fd) - 1)
+            per_cycle.setdefault(k, []).append((w['Ubar'], w['cot'], clo))
         if i == 0:
             for a in cb:
                 for ax in axs:
@@ -425,7 +437,9 @@ def fig_multicycle_full():
                      loc='left', fontsize=6.8)
     save(fig, 'fig_ext_multicycle_full')
     print('\n  multi-cycle replay, per cycle over five repeats (mean +- s.d.):')
-    for k, v in per_cycle.items():
+    for k, v in sorted(per_cycle.items()):
+        if not v:
+            continue
         v = np.array(v)
         print(f"   cycle {k}: Ubar {v[:,0].mean():.4f}+-{v[:,0].std(ddof=1):.4f}  CoT {v[:,1].mean():.3f}+-{v[:,1].std(ddof=1):.3f}  "
               f"closure {v[:,2].mean():+.1f}%")

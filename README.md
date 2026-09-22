@@ -33,7 +33,11 @@ python experiment/scripts/make_collapse_figures.py   # Fig. S7 (extended materia
 python experiment/scripts/make_sc_panels_R.py        # Fig. S8 (extended material)
 ```
 
-Requires Python ≥3.10 with `numpy`, `scipy`, `matplotlib`, `pandas`, `h5py`.
+Requires Python ≥3.10 with `numpy`, `scipy`, `matplotlib`, `pandas`, `h5py`
+and `SciencePlots` (the `make_*.py` figure scripts use its `science`/`ieee`
+style; `pip install -r requirements.txt` installs all six). The figure scripts
+additionally need a LaTeX installation with the `newtx` fonts, because the
+`ieee` style renders text through LaTeX; `rebuttal_tables.py` needs none of this.
 All scripts resolve paths from `FISH_ROOT`, defaulting to the repository root, so
 no path editing is needed.
 
