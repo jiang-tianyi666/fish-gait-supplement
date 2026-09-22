@@ -20,7 +20,9 @@ matplotlib.use('Agg')
 import scienceplots          # noqa: F401
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from scipy.integrate import trapezoid as trap
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from unified_metrics import load as um_load, window as um_window
 
 plt.style.use(['science', 'ieee'])
 plt.rcParams['savefig.bbox'] = 'standard'   # keep fixed canvas size (override scienceplots 'tight')
@@ -50,7 +52,6 @@ TIAN = os.path.join(ROOT, 'tau_re_data/tau_data.npz')
 OUT  = os.path.join(ROOT, 'experiment/outputs')
 WIN  = os.path.join(OUT, 'windows_trial0_integerbeat.npz')
 FRONT = os.path.join(OUT, 'cot_frontier_trial0.npz')
-M_FISH = 0.95716
 # Measured real-robot validation runs: SIX closed-loop gaits, every repeat run and
 # every trough-to-trough cycle within it.  Reporting one hand-picked cycle per gait
 # would report the best repeat; the whole set is used instead, and cycles whose
@@ -87,28 +88,25 @@ def _troughs(d):
 def gait_cycles(prefix):
     """Every trough-to-trough cycle of every repeat run of one gait.
 
-    Returns a list of dicts with the paper's Table I convention: distance is the
-    2-D path length, energy the integral of the raw power channel, U_i and U_f
-    the cycle's minimum and maximum speed."""
+    Returns a list of dicts on the unified convention of unified_metrics.py
+    (the same one rebuttal_tables.py uses): distance is the net travel along
+    the run's principal axis from position_world, energy the integral of the
+    raw power channel; U_i and U_f are the cycle's minimum and maximum speed."""
     out = []
     d0 = os.path.join(ROOT, MEAS_DIR)
     for fn in sorted(f for f in os.listdir(d0) if f.startswith(prefix)
                      and f.endswith('.npz')):
-        d = np.load(os.path.join(d0, fn), allow_pickle=True)
-        t = np.asarray(d['t'], float); P = np.asarray(d['power'], float)
+        t, s, P, ok, d = um_load(os.path.join(d0, fn))
         v = np.asarray(d['speed'], float)
-        pos = np.asarray(d['position_world'], float)
         tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
         for i in range(len(tro) - 1):
             t1, t2 = tro[i], tro[i + 1]
-            m = (t >= t1) & (t <= t2)
-            if m.sum() < 5:
+            w = um_window(t, s, P, ok, t1, t2)
+            if w is None:
                 continue
-            pk = pos[m]; pk = pk[np.isfinite(pk).all(1)]
-            dist = float(np.sum(np.hypot(np.diff(pk[:, 0]), np.diff(pk[:, 1]))))
-            E = float(trap(P[m], t[m]))
+            m = (t >= t1) & (t <= t2)
             out.append(dict(run=fn, Ui=float(np.nanmin(v[m])), Uf=float(np.nanmax(v[m])),
-                            Ubar=dist / (t2 - t1), cot=E / (M_FISH * dist),
+                            Ubar=w['Ubar'], cot=w['cot'],
                             clo=100 * (np.interp(t2, t, v) / np.interp(t1, t, v) - 1)))
     return out
 
