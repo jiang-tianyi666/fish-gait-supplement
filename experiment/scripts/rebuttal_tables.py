@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from unified_metrics import load, window, events, tail_off, M
 from scipy.integrate import trapezoid as trap
-from optimize_cot import PCOAST, load_freq_params, cot
+from optimize_cot import PCOAST, load_freq_params, cot, solve_Ui
 from scipy import stats
 from scipy.stats import ttest_ind, f_oneway, spearmanr
 
@@ -97,6 +97,25 @@ print('\nmodel prediction from the executed (f, U_i, U_f):  '
 print('predicted order: ' + ' < '.join(sorted(K, key=lambda k: model[k]))
       + f"   (F21~F24 differ {100*abs(model['F21']/model['F24']-1):.1f}%, "
         f"F18~F30 differ {100*abs(model['F30']/model['F18']-1):.1f}% -> two pairs)")
+
+# the same prediction at ONE common speed (pooled mean of the accepted runs):
+# the own-speed values above inherit each group's speed offset, so a group that
+# happened to swim faster gets a lower prediction for that reason alone.
+Ucom = float(np.mean([r['Ubar'] for r in runs if r['prim']]))
+model_c = {}
+for k in K:
+    f = [r for r in runs if r['cand'] == k][0]['f']
+    Uinf, tau = P[f]
+    best = np.inf
+    for Uf in np.linspace(Ucom * 1.001, Uinf * 0.999, 400):
+        Ui = solve_Ui(Ucom, Uf, Uinf, tau)
+        if Ui is not None:
+            best = min(best, cot(Ui, Uf, Uinf, tau, f, PCOAST)[0])
+    model_c[k] = best
+    rec('A', k, cut='model at common speed', Ubar=round(Ucom, 4), cot=round(best, 3))
+print(f'model prediction at the common speed {Ucom:.3f} m/s:  '
+      + '   '.join(f'{k} {model_c[k]:.3f}' for k in K))
+print('predicted order at common speed: ' + ' < '.join(sorted(K, key=lambda k: model_c[k])))
 
 for name, sel in CUTS:
     g = defaultdict(list)
