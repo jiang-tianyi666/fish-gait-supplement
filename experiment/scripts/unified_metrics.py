@@ -18,7 +18,7 @@ tracked point and overstates distance by ~2.6% (measured, R10-2 set).
 
     axis  = first principal direction of position_world over the record
     D     = s(t1) - s(t0),  s = position projected on that axis
-    E     = int P dt        (filtered power)
+    E     = int P dt        (raw power channel; filtered only as fallback)
     Ubar  = D / (t1 - t0)
     CoT   = E / (M * D)     [J kg^-1 m^-1], no g   (M = 0.95716 kg)
 """
