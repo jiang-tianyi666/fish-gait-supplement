@@ -33,10 +33,10 @@ from optimize_cot import M
 # Raw power first: `filtered_power` is a CAUSAL lag filter, so integrating it over
 # a finite window shifts energy across the boundaries.  The bias cancels in the
 # mean (E_filt/E_raw = 0.999 +- 0.010 over R10-2B cycles, 1.005 +- 0.012 over the
-# multi-cycle windows) but reaches 10% on an unlucky boundary.  The continuous
-# archives carry only `P_filtered` and fall through to it; the <0.5% mean bias
-# that introduces is an order below every effect reported here.
-POWER_KEYS = ('power', 'filtered_power', 'P_filtered')
+# multi-cycle windows) but reaches 10% on an unlucky boundary.  The intermittent
+# archives name the raw channel `power`, the continuous archives `P`; both are
+# tried before any filtered channel, so the filtered keys are a fallback only.
+POWER_KEYS = ('power', 'P', 'filtered_power', 'P_filtered')
 
 
 def load(fp):

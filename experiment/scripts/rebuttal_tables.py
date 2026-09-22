@@ -79,6 +79,23 @@ for fp in sorted(glob.glob(os.path.join(AB, 'raw_data', '*.npz'))):
              beats=(toff - t0) * float(d['freq']), duty=(toff - t0) / w['T'])
     runs.append(w)
 
+# Every attempt (accepted or not) on the unified convention, next to the
+# on-site table it mirrors, so that the numbers in the letter can be audited
+# without reading the on-site pipeline.  Attempts whose cycle 2 never completed
+# have no row here, exactly as they have no cycle-2 metrics on site.
+with open(os.path.join(AB, 'analysis', 'formal_cycle2_attempts_unified.csv'), 'w',
+          newline='') as fh:
+    wr = csv.writer(fh)
+    wr.writerow(['record', 'candidate_id', 'f_hz', 'accepted', 'complete', 'primary_set',
+                 'cycle2_Ubar_m_s', 'cycle2_cot_j_kg_m', 'cycle2_closure_pct',
+                 'cycle2_burst_beats', 'cycle2_duty', 'convention'])
+    for r in runs:
+        wr.writerow([r['lab'], r['cand'], r['f'], r['acc'], r['comp'], r['prim'],
+                     round(r['Ubar'], 4), round(r['cot'], 3), round(r['clo'], 1),
+                     round(r['beats'], 2), round(r['duty'], 3),
+                     'unified_metrics.py: burst start -> next cycle boundary; '
+                     'net axial travel; raw power; closure on fd_speed'])
+
 K = ['F18', 'F21', 'F24', 'F30']
 CUTS = [('accepted (primary)', lambda r: r['prim']),
         ('all complete', lambda r: r['comp']),
