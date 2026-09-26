@@ -92,7 +92,8 @@ experiment/burst_only/data/, experiment/data/
   per-trial tanh fits from which U_inf(f) and tau(f) are taken.
 
 experiment/raw_data_closed_loop/
-  the six closed-loop intermittent gaits run from the optimizer set-points
+  the six closed-loop intermittent gaits run from the optimizer set-points,
+  five runs per gait (Table I, Fig. 6)
 
 campaigns/
   R10-2B_time_switch_20260906_v2/  same-speed neighbourhood, four gaits x 5 repeats
@@ -143,7 +144,7 @@ tau_re_data/tau_data.npz                tau-Re records behind the C_D-Re panel
 |---|---|
 | Figs. S1–S6 one raw trial; reconstruction on it vs model; gait design for 0.20 m/s; multi-cycle full records and one full run per closed-loop gait; continuous vs intermittent | `make_extended_material_figures.py` |
 | Fig. S7 per-configuration data collapse, eight panels (Fig. 4 of the first submission) | `make_collapse_figures.py` |
-| Fig. S8 six single-cycle closed-loop gaits (Fig. 7 of the first submission) | `make_sc_panels_R.py` |
+| Fig. S8 six single-cycle closed-loop gaits | `make_sc_panels_R.py` |
 
 ### Figures in the author's response
 

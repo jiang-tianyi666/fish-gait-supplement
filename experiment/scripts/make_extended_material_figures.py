@@ -446,15 +446,14 @@ def fig_multicycle_full():
 
 
 # ----------------------------------------------------------------------------
-SC_RUNS = [('1', 'R140_rep01_215707.npz'), ('2', 'R170_rep01_215910.npz'),
-           ('3', 'R200_rep01_220048.npz'), ('4', 'R250_rep01_220159.npz'),
-           ('5', 'R285_rep01_220304.npz'), ('6', 'R320_rep01_220437.npz')]   # the runs of Fig. S8
+# one complete run per gait: the first run (round 1) of the 2026-09-26 re-run
+SC_RUNS = [(str(i + 1), _os.path.basename(sorted(glob.glob(_os.path.join(CL, p + '_rep01_*.npz')))[0]))
+           for i, p in enumerate(('R140', 'R170', 'R200', 'R250', 'R285', 'R320'))]
 
 
 def fig_closedloop_full():
-    """One complete run per gait: the run whose trough-to-trough cycle is the
-    single-cycle panel of Fig. S8 (gait 5 was recorded once; the other gaits'
-    further runs enter Table I of the letter and are in the archive)."""
+    """One complete run per gait: the round-1 run of each gait; all five runs
+    of every gait enter Table I of the letter and are in the archive."""
     fig, axs = plt.subplots(6, 2, figsize=(7.16, 8.6), sharex='col')
     plt.subplots_adjust(left=0.075, right=0.985, bottom=0.05, top=0.965, hspace=0.18, wspace=0.2)
     for i, (g, fn) in enumerate(SC_RUNS):
@@ -504,17 +503,17 @@ def fig_continuous():
     cot_model = Pb(f_model) / (M * Uc.mean())
     print(f"  U_inf(f) inversion at Ubar={Uc.mean():.3f}: f={f_model:.2f} Hz, CoT=Pb/(M Ubar)={cot_model:.2f} "
           f"(the hold actually needed {p['continuous_freq']} Hz)")
-    # gait 3 cycles, converged only (closure within 5%)
+    # gait 3: the first trough-to-trough cycle of each of the five runs
     g3 = closed_loop_cycles('R200')
     cyc = []
     for r in g3:
         t, s, P, ok, d = load(r['fp'])
-        for a, b in zip(r['troughs'][:-1], r['troughs'][1:]):
-            clo = np.interp(b, r['t'], r['U']) / np.interp(a, r['t'], r['U']) - 1
-            if abs(clo) <= 0.05:
-                w = window(t, s, P, ok, a, b); cyc.append(w)
+        if len(r['troughs']) >= 2:
+            w = window(t, s, P, ok, r['troughs'][0], r['troughs'][1])
+            if w is not None:
+                cyc.append(w)
     Ci = np.array([c['cot'] for c in cyc]); Uii = np.array([c['Ubar'] for c in cyc])
-    print(f"  gait 3 converged cycles: n={len(cyc)}, Ubar {Uii.mean():.4f}, CoT {Ci.mean():.3f}+-{Ci.std(ddof=1) if len(Ci)>1 else 0:.3f}")
+    print(f"  gait 3 runs (first cycle): n={len(cyc)}, Ubar {Uii.mean():.4f}, CoT {Ci.mean():.3f}+-{Ci.std(ddof=1) if len(Ci)>1 else 0:.3f}")
 
     fig = plt.figure(figsize=(7.16, 4.6))
     gs = fig.add_gridspec(2, 3, width_ratios=[1.3, 1.3, 0.8], left=0.07, right=0.985, bottom=0.09, top=0.93,

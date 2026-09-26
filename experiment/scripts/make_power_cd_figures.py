@@ -52,11 +52,12 @@ TIAN = os.path.join(ROOT, 'tau_re_data/tau_data.npz')
 OUT  = os.path.join(ROOT, 'experiment/outputs')
 WIN  = os.path.join(OUT, 'windows_trial0_integerbeat.npz')
 FRONT = os.path.join(OUT, 'cot_frontier_trial0.npz')
-# Measured real-robot validation runs: SIX closed-loop gaits, every repeat run and
-# every trough-to-trough cycle within it.  Reporting one hand-picked cycle per gait
-# would report the best repeat; the whole set is used instead, and cycles whose
-# speed fails to close within 5% (the tank truncates the last cycle of a long run)
-# are excluded by the same criterion used everywhere else in the letter.
+# Measured real-robot validation runs: SIX closed-loop gaits, five independent
+# runs each (re-run 2026-09-26, one session, interleaved; accepted on acquisition
+# quality only).  Each run contributes its FIRST trough-to-trough cycle (the second
+# is cut by the end of the tank).  Speed closure is measured on fd_speed, the signal
+# the controller detects troughs on, as in the other closed-loop campaigns; the
+# +-5% closure criterion is a sensitivity cut, not an exclusion rule.
 MEAS_DIR = 'experiment/raw_data_closed_loop'
 MEAS_GAITS = [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
               ('4', 2.4, 'R250'), ('5', 2.4, 'R285'), ('6', 2.4, 'R320')]
@@ -86,7 +87,7 @@ def _troughs(d):
 
 
 def gait_cycles(prefix):
-    """Every trough-to-trough cycle of every repeat run of one gait.
+    """The first trough-to-trough cycle of every run of one gait.
 
     Returns a list of dicts on the unified convention of unified_metrics.py
     (the same one rebuttal_tables.py uses): distance is the net travel along
@@ -98,20 +99,22 @@ def gait_cycles(prefix):
                      and f.endswith('.npz')):
         t, s, P, ok, d = um_load(os.path.join(d0, fn))
         v = np.asarray(d['speed'], float)
+        fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
         tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
-        for i in range(len(tro) - 1):
-            t1, t2 = tro[i], tro[i + 1]
-            w = um_window(t, s, P, ok, t1, t2)
-            if w is None:
-                continue
-            m = (t >= t1) & (t <= t2)
-            out.append(dict(run=fn, Ui=float(np.nanmin(v[m])), Uf=float(np.nanmax(v[m])),
-                            Ubar=w['Ubar'], cot=w['cot'],
-                            clo=100 * (np.interp(t2, t, v) / np.interp(t1, t, v) - 1)))
+        if len(tro) < 2:
+            continue
+        t1, t2 = tro[0], tro[1]
+        w = um_window(t, s, P, ok, t1, t2)
+        if w is None:
+            continue
+        m = (t >= t1) & (t <= t2)
+        out.append(dict(run=fn, Ui=float(np.nanmin(v[m])), Uf=float(np.nanmax(v[m])),
+                        Ubar=w['Ubar'], cot=w['cot'],
+                        clo=100 * (np.interp(t2, t, fd) / np.interp(t1, t, fd) - 1)))
     return out
 
 
-def measured_points(converged_only=True):
+def measured_points(converged_only=False):
     """All measured cycles as (Ubar, CoT), plus the per-gait means."""
     every, means = [], []
     for _, _, pref in MEAS_GAITS:
@@ -302,7 +305,7 @@ def _fig_envelope_body():
     h_noid = Line2D([], [], color=ENV_NOID, lw=1.2, ls=(0, (5, 2)),
                     label=r'Optimal, $P_{\mathrm{idle}}=0$')
     h_cyc = Line2D([], [], marker='*', ls='none', mfc='#f08a7a', mec='#cc2222',
-                   mew=0.35, ms=5.5, label='Measured cycles (n=13)')
+                   mew=0.35, ms=5.5, label='Measured runs (n=30)')
     h_meas = Line2D([], [], marker='*', ls='none', mfc='#cc2222', mec='k',
                     mew=0.5, ms=7, label='Per-gait mean (6 gaits)')
     from matplotlib.patches import Patch

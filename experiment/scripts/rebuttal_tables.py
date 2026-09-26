@@ -260,25 +260,27 @@ print(f'  fit: CoT = {np.exp(aa):.3f} * Ubar^({bb:.3f}), R^2 = '
 
 # --- intermittent, converged cycles only -----------------------------------
 INT = []
-# (i) the six closed-loop optimal gaits.  EVERY trough-to-trough cycle of EVERY
-# repeat run, not one hand-picked cycle per gait: picking one would report the
-# best repeat.  The same +-5% closure criterion used everywhere else applies.
+# (i) the six closed-loop optimal gaits: five independent runs each (re-run
+# 2026-09-26, one session, interleaved, accepted on acquisition quality only).
+# Each run contributes its FIRST trough-to-trough cycle; closure is measured on
+# fd_speed (the signal the controller detects troughs on).  All five runs are
+# reported; the +-5% closure criterion is applied only as a sensitivity cut.
+SENS = []
 for g, f, pref in [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
                    ('4', 2.4, 'R250'), ('5', 2.4, 'R285'), ('6', 2.4, 'R320')]:
     keep = []
     for fn in sorted(x for x in os.listdir(SUB)
                      if x.startswith(pref) and x.endswith('.npz')):
         t, s2, Pw, ok, d = load(os.path.join(SUB, fn))
-        v = np.asarray(d['speed'], float)
+        fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
         tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
-        for i in range(len(tro) - 1):
-            w = window(t, s2, Pw, ok, tro[i], tro[i + 1])
-            if w is None:
-                continue
-            clo = 100 * (np.interp(tro[i + 1], t, v) / np.interp(tro[i], t, v) - 1)
-            if abs(clo) <= 5:
-                w['clo'] = clo
-                keep.append(w)
+        if len(tro) < 2:
+            continue
+        w = window(t, s2, Pw, ok, tro[0], tro[1])
+        if w is None:
+            continue
+        w['clo'] = 100 * (np.interp(tro[1], t, fd) / np.interp(tro[0], t, fd) - 1)
+        keep.append(w)
     if not keep:
         continue
     Cs = np.array([w['cot'] for w in keep])
@@ -286,6 +288,9 @@ for g, f, pref in [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
                     U=float(np.mean([w['Ubar'] for w in keep])), C=float(Cs.mean()),
                     sd=float(Cs.std(ddof=1)) if len(Cs) > 1 else 0.0,
                     clo=float(np.mean([w['clo'] for w in keep]))))
+    cut = [w['cot'] for w in keep if abs(w['clo']) <= 5]
+    SENS.append((g, len(keep), len(cut), float(Cs.mean()), float(np.mean(cut)),
+                 min(w['clo'] for w in keep), max(w['clo'] for w in keep)))
 
 # (ii) the multi-cycle replays: converged cycles, replicated
 for lab, pat in [('T0142 multi-cycle', '*173011'), ('C21 multi-cycle', '*161036'),
@@ -343,6 +348,10 @@ for r in sorted(INT, key=lambda r: r['U']):
         cot_sd=round(r['sd'], 3), closure_pct=round(r['clo'], 1),
         cont_matched=round(cu, 3), saving_pct=round(sv, 1), in_range=inr)
 
+print('\n  six closed-loop gaits, first cycle of each run (closure on fd_speed):')
+print(f"  {'gait':5}{'n':>3}{'n|clo|<=5':>10}{'CoT all':>9}{'CoT cut':>9}{'change':>8}{'closure range':>18}")
+for g, n, nc, ca, cc, lo, hi in SENS:
+    print(f"  {g:5}{n:3d}{nc:10d}{ca:9.3f}{cc:9.3f}{100*(cc/ca-1):+7.1f}%{lo:+9.1f} .. {hi:+.1f}%")
 opt = [r for r in INT if r['f'] >= 1.8 and CU.min() <= r['U'] <= CU.max()]
 sub = [r for r in INT if r['f'] < 1.8 and CU.min() <= r['U'] <= CU.max()]
 if opt:
@@ -387,11 +396,12 @@ def split(fp, a, b):
 
 SRC = [('closed-loop gaits', SUB, None)]
 rows = defaultdict(list)
-for g, f, fn in [('1', 2.7, 'R140_rep01_215707.npz'), ('2', 2.7, 'R170_rep01_215910.npz'),
-                 ('3', 2.7, 'R200_rep01_220048.npz'), ('4', 2.4, 'R250_rep01_220159.npz'),
-                 ('5', 2.4, 'R285_rep01_220304.npz'), ('6', 2.4, 'R320_rep01_220437.npz')]:
+for fn in sorted(x for x in os.listdir(SUB) if x.startswith('R') and x.endswith('.npz')):
     d = np.load(os.path.join(SUB, fn), allow_pickle=True)
+    f = float(d['freq'])
     tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+    if len(tro) < 2:
+        continue
     r = split(os.path.join(SUB, fn), tro[0], tro[1])
     if r:
         rows[('closed-loop gaits (f=2.4-2.7)', f)].append(r)

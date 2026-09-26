@@ -159,13 +159,17 @@ axC.plot(uu, np.exp(aa) * uu ** bb, color='0.25', lw=0.9, ls='--', zorder=2)
 for v in CV:
     axC.scatter([w['Ubar'] for w in v], [w['cot'] for w in v], s=13, marker='s',
                 facecolor='white', edgecolor='0.25', lw=0.7, zorder=4)
-INT = []
-for g, f, fn in [('1', 2.7, 'R140_rep01_215707.npz'), ('2', 2.7, 'R170_rep01_215910.npz'),
-                 ('3', 2.7, 'R200_rep01_220048.npz')]:
-    t, s, P, ok, d = load(os.path.join(SUB, fn))
-    tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
-    w = window(t, s, P, ok, tro[0], tro[1])
-    INT.append((w['Ubar'], w['cot']))
+INT = []   # six-gait re-run: mean of the first cycle of each of the five runs
+for pref in ('R140', 'R170', 'R200'):
+    pts = []
+    for fn in sorted(x for x in os.listdir(SUB) if x.startswith(pref) and x.endswith('.npz')):
+        t, s, P, ok, d = load(os.path.join(SUB, fn))
+        tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+        w = window(t, s, P, ok, tro[0], tro[1])
+        if w is not None:
+            pts.append((w['Ubar'], w['cot']))
+    axC.scatter(*zip(*pts), s=6, marker='o', color=U_C, alpha=0.35, lw=0, zorder=4)
+    INT.append((float(np.mean([u for u, _ in pts])), float(np.mean([c for _, c in pts]))))
 axC.scatter(*zip(*INT), s=22, marker='o', color=U_C, lw=0, zorder=5)
 mc = [(np.mean([r['cyc'][k]['Ubar'] for r in runs if k in r['cyc']]),
        np.mean([r['cyc'][k]['cot'] for r in runs if k in r['cyc']])) for k in (2, 3)]
@@ -174,12 +178,13 @@ for u, c in INT:
     axC.annotate('', xy=(u, c), xytext=(u, np.exp(aa) * u ** bb),
                  arrowprops=dict(arrowstyle='-|>', color=U_C, lw=0.7, shrinkA=0,
                                  shrinkB=1.5), zorder=3)
-axC.annotate(r'$-36\%$', (0.1431, 8.9), xytext=(-4, 0), textcoords='offset points',
-             fontsize=6.2, color=U_C, ha='right', va='center')
-axC.annotate(r'$-21\%$', (0.1444, 9.6), xytext=(9, 6), textcoords='offset points',
-             fontsize=6.2, color=OK_C, ha='left')
-axC.annotate(r'$-29\%$', (0.2055, 7.4), xytext=(5, 0), textcoords='offset points',
-             fontsize=6.2, color=U_C, ha='left', va='center')
+for (u, c), side in ((INT[0], 'left'), (INT[-1], 'left')):
+    sv = 100 * (1 - c / (np.exp(aa) * u ** bb))
+    axC.annotate(rf'$-{sv:.0f}\%$', (u, 0.5 * (c + np.exp(aa) * u ** bb)),
+                 xytext=(-4 if side == 'right' else 5, 0), textcoords='offset points',
+                 fontsize=6.2, color=U_C, ha=side, va='center')
+axC.annotate(r'$-21\%$', (0.1445, 8.75), xytext=(0, 4), textcoords='offset points',
+             fontsize=6.2, color=OK_C, ha='center', va='bottom')
 axC.set_xlabel(r'Mean speed $\bar U$ (m s$^{-1}$)')
 axC.set_ylabel(r'CoT (J kg$^{-1}$ m$^{-1}$)')
 axC.set_xlim(0.128, 0.235); axC.set_ylim(5.4, 11.8)

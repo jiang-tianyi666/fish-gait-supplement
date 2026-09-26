@@ -39,14 +39,10 @@ BURST   = '#E69F00'   # orange shading (burst)
 COAST   = '#0072B2'   # blue shading   (coast)
 IDLE_C  = '#1a7d3c'   # green (idle power line)
 
-RUNS = [
-    ('R140', 'R140_rep01_215707.npz'),
-    ('R170', 'R170_rep01_215910.npz'),
-    ('R200', 'R200_rep01_220048.npz'),
-    ('R250', 'R250_rep01_220159.npz'),
-    ('R285', 'R285_rep01_220304.npz'),
-    ('R320', 'R320_rep01_220437.npz'),
-]
+# one cycle per gait: the first cycle of the round-1 run of the 2026-09-26 re-run
+import glob as _glob
+RUNS = [(p, os.path.basename(sorted(_glob.glob(os.path.join(SUB, p + '_rep01_*.npz')))[0]))
+        for p in ('R140', 'R170', 'R200', 'R250', 'R285', 'R320')]
 
 
 def cycle_bounds(d):
