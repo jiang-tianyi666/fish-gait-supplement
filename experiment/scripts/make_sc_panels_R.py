@@ -41,8 +41,22 @@ IDLE_C  = '#1a7d3c'   # green (idle power line)
 
 # one cycle per gait: the first cycle of the round-1 run of the 2026-09-26 re-run
 import glob as _glob
-RUNS = [(p, os.path.basename(sorted(_glob.glob(os.path.join(SUB, p + '_rep01_*.npz')))[0]))
-        for p in ('R140', 'R170', 'R200', 'R250', 'R285', 'R320')]
+# one cycle per gait: the run whose first-cycle CoT is closest to the gait median
+from unified_metrics import load as _um_load, window as _um_window
+
+
+def _median_run(prefix):
+    rows = []
+    for fp in sorted(_glob.glob(os.path.join(SUB, prefix + '_*.npz'))):
+        t, s, P, ok, d = _um_load(fp)
+        tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+        w = _um_window(t, s, P, ok, tro[0], tro[1])
+        rows.append((w['cot'], os.path.basename(fp)))
+    med = float(np.median([c for c, _ in rows]))
+    return min(rows, key=lambda r: abs(r[0] - med))[1]
+
+
+RUNS = [(p, _median_run(p)) for p in ('R140', 'R170', 'R200', 'R250', 'R285', 'R320')]
 
 
 def cycle_bounds(d):
@@ -80,12 +94,17 @@ def panel(run, fn):
     ax.axhline(Uf, color='0.55', ls=':',  lw=0.7)
 
     # power (right axis) drawn first, then speed on top
-    ax2.plot(tn, P[m], color=P_COLOR, lw=0.8)
+    ax2.plot(tn, P[m], color=P_COLOR, lw=0.8, ls='-')
     ax2.axhline(PIDLE, color=IDLE_C, ls='--', lw=0.7)
-    ax.plot(tn, spd[m], color=U_COLOR, lw=1.3)
+    # the controller detects troughs on fd_speed (grey); the Kalman-smoothed speed
+    # (blue) lags it by ~0.2 s, so the cycle closes on the grey trace
+    fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
+    ax.plot(tn, fd[m], color='0.6', lw=0.6, ls='-')
+    ax.plot(tn, spd[m], color=U_COLOR, lw=1.3, ls='-')
+    ax.plot([0.0, 1.0], [np.interp(t1, t, fd), np.interp(t2, t, fd)], 'v', color='k', ms=3.2)
 
     ax.set_xlim(-0.02, 1.02)
-    ax.set_ylim(0, float(np.max(spd[m])) * 1.18)
+    ax.set_ylim(0, float(max(np.max(spd[m]), np.max(fd[m]))) * 1.12)
     ax2.set_ylim(0, max(5.0, float(np.max(P[m])) * 1.05))
 
     ax.set_xlabel(r'$t/T$', fontsize=7)

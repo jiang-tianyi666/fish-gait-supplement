@@ -446,14 +446,25 @@ def fig_multicycle_full():
 
 
 # ----------------------------------------------------------------------------
-# one complete run per gait: the first run (round 1) of the 2026-09-26 re-run
-SC_RUNS = [(str(i + 1), _os.path.basename(sorted(glob.glob(_os.path.join(CL, p + '_rep01_*.npz')))[0]))
+# one complete run per gait: the run whose first-cycle CoT is closest to the gait median
+def _median_run(prefix):
+    rows = []
+    for fp in sorted(glob.glob(_os.path.join(CL, prefix + '_*.npz'))):
+        t, s, P, ok, d = load(fp)
+        tro = [float(e[0]) for e in d['events'] if e[1] == 'trough']
+        w = window(t, s, P, ok, tro[0], tro[1])
+        rows.append((w['cot'], _os.path.basename(fp)))
+    med = float(np.median([c for c, _ in rows]))
+    return min(rows, key=lambda r: abs(r[0] - med))[1]
+
+
+SC_RUNS = [(str(i + 1), _median_run(p))
            for i, p in enumerate(('R140', 'R170', 'R200', 'R250', 'R285', 'R320'))]
 
 
 def fig_closedloop_full():
-    """One complete run per gait: the round-1 run of each gait; all five runs
-    of every gait enter Table I of the letter and are in the archive."""
+    """One complete run per gait: the run whose first-cycle CoT is closest to the
+    gait median; all five runs of every gait enter Table I of the letter."""
     fig, axs = plt.subplots(6, 2, figsize=(7.16, 8.6), sharex='col')
     plt.subplots_adjust(left=0.075, right=0.985, bottom=0.05, top=0.965, hspace=0.18, wspace=0.2)
     for i, (g, fn) in enumerate(SC_RUNS):
@@ -463,10 +474,12 @@ def fig_closedloop_full():
         Ui, Uf, f = float(d['coast_trigger_speed_Ui']), float(d['burst_target_speed_Uf']), float(d['freq'])
         for ax in axs[i]:
             ax.axvspan(tro[0], tro[1], color='0.85', alpha=0.7, lw=0, zorder=0)
-        axs[i, 0].plot(t, U, '-', color=C['blue'], lw=0.9)
+        fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
+        axs[i, 0].plot(t, fd, '-', color='0.6', lw=0.5)      # controller signal (troughs detected on it)
+        axs[i, 0].plot(t, U, '-', color=C['blue'], lw=0.9)    # Kalman-smoothed speed, lags by ~0.2 s
         axs[i, 1].plot(t, P, '-', color=C['vermillion'], lw=0.7)
         for a in tro:
-            axs[i, 0].plot(a, np.interp(a, t, U), 'v', color=C['ink'], ms=3.5)
+            axs[i, 0].plot(a, np.interp(a, t, fd), 'v', color=C['ink'], ms=3.5)
         axs[i, 0].axhline(Ui, color='0.5', lw=0.6, ls='--'); axs[i, 0].axhline(Uf, color='0.5', lw=0.6, ls=':')
         axs[i, 1].axhline(PCOAST, color=C['green'], lw=0.6, ls='--')
         axs[i, 0].set_ylabel(r'$U$ (m s$^{-1}$)', fontsize=6.5); axs[i, 1].set_ylabel('$P$ (W)', fontsize=6.5)
