@@ -50,7 +50,7 @@ AB = os.path.join(REV, 'R10-2B_time_switch_20260906_v2', 'experiments',
                   'r10_2b_time_switch_formal_20260906')
 att = {r['raw_data_path'].split('\\')[-1][:-4]: r
        for r in csv.DictReader(open(os.path.join(AB, 'analysis',
-                                                 'formal_cycle2_attempts.csv')))}
+                                                 'formal_cycle2_runs.csv')))}
 runs = []
 for fp in sorted(glob.glob(os.path.join(AB, 'raw_data', '*.npz'))):
     lab = os.path.basename(fp)[:-4]
@@ -82,7 +82,7 @@ for fp in sorted(glob.glob(os.path.join(AB, 'raw_data', '*.npz'))):
 # Every accepted run on the unified convention, next to the on-site table it
 # mirrors, so that the numbers in the letter can be audited without reading the
 # on-site pipeline.
-with open(os.path.join(AB, 'analysis', 'formal_cycle2_attempts_unified.csv'), 'w',
+with open(os.path.join(AB, 'analysis', 'formal_cycle2_runs_unified.csv'), 'w',
           newline='') as fh:
     wr = csv.writer(fh)
     wr.writerow(['record', 'candidate_id', 'f_hz', 'accepted', 'complete', 'primary_set',

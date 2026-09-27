@@ -50,7 +50,7 @@ AB = _os.path.join(REV, 'R10-2B_time_switch_20260906_v2', 'experiments',
                    'r10_2b_time_switch_formal_20260906')
 att = {r['raw_data_path'].split('\\')[-1][:-4]: r
        for r in csv.DictReader(open(_os.path.join(AB, 'analysis',
-                                                  'formal_cycle2_attempts.csv')))}
+                                                  'formal_cycle2_runs.csv')))}
 
 runs = []
 for fp in sorted(glob.glob(_os.path.join(AB, 'raw_data', '*.npz'))):

@@ -132,7 +132,7 @@ for lab, pat in [('T0142', '*173011')]:
 AB = os.path.join(REV, 'R10-2B_time_switch_20260906_v2', 'experiments',
                   'r10_2b_time_switch_formal_20260906')
 att = {r['raw_data_path'].split('\\')[-1][:-4]: r
-       for r in csv.DictReader(open(os.path.join(AB, 'analysis', 'formal_cycle2_attempts.csv')))}
+       for r in csv.DictReader(open(os.path.join(AB, 'analysis', 'formal_cycle2_runs.csv')))}
 from collections import defaultdict
 gg = defaultdict(list)
 for fp in sorted(glob.glob(os.path.join(AB, 'raw_data', '*.npz'))):
@@ -211,7 +211,7 @@ inr = [r for r in INT if CU.min() <= r['U'] <= CU.max() and r['f'] >= 1.8]
 sv = [100 * (1 - r['C'] / cont_at(r['U'])) for r in inr]
 axB.axhspan(min(sv), max(sv), color=C['green'], alpha=0.16, lw=0, zorder=1)
 axB.annotate(f'near-optimal $f$, inside the\nmeasured band: {min(sv):.0f}–{max(sv):.0f}%',
-             (0.152, 0.5 * (min(sv) + max(sv))), fontsize=6.6, color=C['green'], va='center')
+             (0.213, 0.5 * (min(sv) + max(sv))), fontsize=6.6, color=C['green'], va='center')
 axB.annotate('$f$ = 0.75 Hz', (0.1441, 20.5), xytext=(6, -13),
              textcoords='offset points', fontsize=6.6, color=C['ink'],
              arrowprops=dict(arrowstyle='->', color=C['ink'], lw=0.8))

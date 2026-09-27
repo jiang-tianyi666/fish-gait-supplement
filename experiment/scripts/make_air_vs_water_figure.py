@@ -8,8 +8,7 @@ Protocol (30 June 2026, campaigns/air_vs_water_20260630/{air,water}): the primar
 robot is driven with the SAME command -- tail amplitude 0.46, frequencies 1.0,
 1.5, 2.0, 2.4, 3.0 Hz, an 8 s burst preceded and followed by a static hold --
 once held in air with the tail free, once held stationary in the water.  Onboard voltage and
-current are logged as in every swimming trial.  Files whose metadata mark them
-rejected (UDP time-outs) are excluded, as in servo_efficiency_routeA.py.
+current are logged as in every swimming trial.
 
 Quantities per file:
     P_hold      median power during the post-burst hold (after a 0.3 s settle)
