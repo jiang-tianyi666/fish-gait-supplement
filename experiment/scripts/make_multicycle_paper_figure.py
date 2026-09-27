@@ -178,7 +178,7 @@ for u, c in INT:
     axC.annotate('', xy=(u, c), xytext=(u, np.exp(aa) * u ** bb),
                  arrowprops=dict(arrowstyle='-|>', color=U_C, lw=0.7, shrinkA=0,
                                  shrinkB=1.5), zorder=3)
-for (u, c), side in ((INT[0], 'left'), (INT[-1], 'left')):
+for (u, c), side in ((INT[0], 'left'), (INT[1], 'left'), (INT[2], 'left')):
     sv = 100 * (1 - c / (np.exp(aa) * u ** bb))
     axC.annotate(rf'$-{sv:.0f}\%$', (u, 0.5 * (c + np.exp(aa) * u ** bb)),
                  xytext=(-4 if side == 'right' else 5, 0), textcoords='offset points',
