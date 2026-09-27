@@ -551,23 +551,25 @@ def fig_continuous():
         ax.set_xlim(0, max(r['t'][-1] for r in runs))
         if j == 1:
             ax.set_xlabel('time (s)')
-    # (b) intermittent gait 3 time histories
+    # (b) intermittent gait 3: the measured (first trough-to-trough) cycle of each
+    # run, time measured from that run's opening trough
+    g3c = [r for r in g3 if len(r['troughs']) >= 2]
     for j, (lab, key) in enumerate([(r'speed $U$ (m s$^{-1}$)', 'U'), ('power $P$ (W)', 'P')]):
         ax = fig.add_subplot(gs[j, 1])
-        for i, r in enumerate(g3):
-            ax.plot(r['t'], r[key], '-', color=cmap(i / max(len(g3) - 1, 1) * 0.8), lw=0.7, alpha=0.9)
-        r = g3[-1]
-        for a, b in zip(r['troughs'][:-1], r['troughs'][1:]):
-            ax.axvspan(a, b, color='0.8', alpha=0.6, lw=0)
+        for i, r in enumerate(g3c):
+            t0, t1 = r['troughs'][0], r['troughs'][1]
+            m = (r['t'] >= t0) & (r['t'] <= t1)
+            ax.plot(r['t'][m] - t0, r[key][m], '-', color=cmap(i / max(len(g3c) - 1, 1) * 0.8), lw=0.7, alpha=0.9)
+        r = g3c[-1]
         if key == 'U':
             ax.axhline(r['Ui'], color='0.5', lw=0.6, ls='--'); ax.axhline(r['Uf'], color='0.5', lw=0.6, ls=':')
-            ax.set_title(f"(b) intermittent gait 3 ($f$ = {r['f']} Hz), {len(g3)} runs", loc='left', fontsize=6.8)
-            ax.text(0.5 * (r['troughs'][0] + r['troughs'][1]), 0.02, 'trough-to-trough\ncycle', ha='center', fontsize=5.8)
+            ax.set_title(f"(b) intermittent gait 3 ($f$ = {r['f']} Hz): first cycle of {len(g3c)} runs",
+                         loc='left', fontsize=6.8)
         else:
             ax.axhline(PCOAST, color=C['green'], lw=0.6, ls='--')
-        ax.set_ylabel(lab); ax.set_xlim(0, max(rr['t'][-1] for rr in g3))
+        ax.set_ylabel(lab); ax.set_xlim(0, max(rr['troughs'][1] - rr['troughs'][0] for rr in g3c))
         if j == 1:
-            ax.set_xlabel('time (s)')
+            ax.set_xlabel('time from the opening trough (s)')
     # (c) CoT comparison
     ax = fig.add_subplot(gs[:, 2])
     x = [0, 1]
