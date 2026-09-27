@@ -5,7 +5,7 @@ Every number quoted in the rebuttal, recomputed on ONE convention.
 Convention (see unified_metrics.py): distance = net travel along the run's
 principal axis, taken from position_world; CoT = E/(M*D), no g.
 
-  A  R10-2B same-speed neighbourhood, four analysis cuts        -> R10-2
+  A  R10-2B same-speed neighbourhood, three analysis cuts       -> R10-2
   B  intermittent vs continuous at three matched speeds         -> R10-1
   C  T0142 consecutive cycles                                   -> R10-1 / R7
   D  data efficiency vs a steady-state protocol                 -> R10-3 / R9
@@ -79,10 +79,9 @@ for fp in sorted(glob.glob(os.path.join(AB, 'raw_data', '*.npz'))):
              beats=(toff - t0) * float(d['freq']), duty=(toff - t0) / w['T'])
     runs.append(w)
 
-# Every attempt (accepted or not) on the unified convention, next to the
-# on-site table it mirrors, so that the numbers in the letter can be audited
-# without reading the on-site pipeline.  Attempts whose cycle 2 never completed
-# have no row here, exactly as they have no cycle-2 metrics on site.
+# Every accepted run on the unified convention, next to the on-site table it
+# mirrors, so that the numbers in the letter can be audited without reading the
+# on-site pipeline.
 with open(os.path.join(AB, 'analysis', 'formal_cycle2_attempts_unified.csv'), 'w',
           newline='') as fh:
     wr = csv.writer(fh)
@@ -98,9 +97,8 @@ with open(os.path.join(AB, 'analysis', 'formal_cycle2_attempts_unified.csv'), 'w
 
 K = ['F18', 'F21', 'F24', 'F30']
 CUTS = [('accepted (primary)', lambda r: r['prim']),
-        ('all complete', lambda r: r['comp']),
-        ('complete, |closure|<=10%', lambda r: r['comp'] and abs(r['clo']) <= 10),
-        ('complete, |closure|<=6%', lambda r: r['comp'] and abs(r['clo']) <= 6)]
+        ('accepted, |closure|<=10%', lambda r: r['prim'] and abs(r['clo']) <= 10),
+        ('accepted, |closure|<=6%', lambda r: r['prim'] and abs(r['clo']) <= 6)]
 
 model = {}
 for k in K:
@@ -163,7 +161,7 @@ for name, sel in CUTS:
     print(f"   measured order: {' < '.join(sorted(K, key=mu.get))}"
           f"   Spearman {rho:+.2f}   meas/model {100*(e.mean()-1):+.1f}% "
           f"+-{100*e.std(ddof=1):.1f}%   speed spread {100*(Us.max()/Us.min()-1):.2f}%")
-    if name.startswith('accepted'):
+    if name == 'accepted (primary)':
         # speed-adjusted cut: regress out the residual speed spread
         X = np.array([r['Ubar'] for r in runs if sel(r)])
         Y = np.array([r['cot'] for r in runs if sel(r)])
@@ -293,8 +291,7 @@ for g, f, pref in [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
                  min(w['clo'] for w in keep), max(w['clo'] for w in keep)))
 
 # (ii) the multi-cycle replays: converged cycles, replicated
-for lab, pat in [('T0142 multi-cycle', '*173011'), ('C21 multi-cycle', '*161036'),
-                 ('C23 multi-cycle', '*161459')]:
+for lab, pat in [('T0142 multi-cycle', '*173011')]:
     keep, fq = [], None
     for sf in glob.glob(os.path.join(REV, '**', pat, 'summary.csv'), recursive=True):
         base = os.path.dirname(sf)
@@ -526,8 +523,14 @@ print(f"   from {len(tr)} distinct trials ({len(win)/len(tr):.2f} points per tri
 # the R10-2B campaign IS a conventional steady-state protocol: use its real cost
 sT = sD = 0.0
 sN = 0
+acc = {os.path.basename(r['raw_data_path'].replace('\\', '/'))
+       for sf in glob.glob(os.path.join(REV, 'R10-2B_time_switch_20260906_v2',
+                                        'experiments', '*', 'summary.csv'))
+       for r in csv.DictReader(open(sf)) if r['accepted'] == 'True'}
 for fp in sorted(glob.glob(os.path.join(
         REV, 'R10-2B_time_switch_20260906_v2', 'experiments', '*', 'raw_data', '*.npz'))):
+    if os.path.basename(fp) not in acc:
+        continue
     try:
         t2, s2, P2, ok2, _ = load(fp)
     except Exception:
@@ -538,7 +541,7 @@ for fp in sorted(glob.glob(os.path.join(
     sD += float(s2[ok2].max() - s2[ok2].min())
     sN += 1
 NP = 4                                   # operating points that campaign produced
-print(f'\n   steady-state holds actually run (R10-2B, {NP} operating points, incl. pilots):')
+print(f'\n   steady-state holds actually run (R10-2B, {NP} operating points, accepted runs incl. pilots):')
 print(f'     {sN} runs, {sT/60:.1f} min in water, {sD:.1f} m swum')
 print(f"\n{'per operating point':28}{'reconstruction':>16}{'steady-state':>15}{'ratio':>9}")
 for lab, a, b in [('robot runs', ntr / len(win), sN / NP),
@@ -554,7 +557,7 @@ print(f'     with the >=3 min settling interval between runs that is '
       f'{(sN/NP*len(win)*3+sT/60/NP*len(win))/60:.0f} h of tank time, against '
       f'{(ntr*3+tot_t/60)/60:.0f} h for the reconstruction')
 print(f'\n   repeatability (CoT CV): reconstructed-gait replay 1.8% (T0142 cycles 2-3, n=5)')
-print(f'                           steady-state hold        2.5-3.3% (R10-2B, n=5 per point)')
+print(f'                           steady-state hold        2.8-3.6% (R10-2B, n=5 per point)')
 rec('D', 'reconstruction', trials=ntr, minutes=round(tot_t / 60, 1),
     distance_m=round(tot_d, 0), points=len(win))
 

@@ -12,7 +12,7 @@ does:
   (b) measured CoT per repeat against the pre-registered model prediction --
       the model sits uniformly high by ~14.5%, and the ranking survives that
       offset;  significant Holm-corrected contrasts are annotated;
-  (c) robustness: the group means under all four analysis cuts, showing that
+  (c) robustness: the group means under all three analysis cuts, showing that
       the predicted-optimal f = 2.4 Hz measures lowest in every one of them,
       which is the answer to "is it truly the most energy-efficient".
 
@@ -72,17 +72,16 @@ for fp in sorted(glob.glob(_os.path.join(AB, 'raw_data', '*.npz'))):
     fd = np.abs(np.nan_to_num(np.asarray(d['fd_speed'], float)))
     toff = tail_off(t, np.asarray(d['pwm_cmd'], float), tsw, nxt[0])
     w.update(cand=str(d['candidate_id']), f=float(d['freq']),
-             prim=a['primary_set'] == 'True', comp=a['complete'] == 'True',
+             prim=a['primary_set'] == 'True',
              Ui=float(np.interp(t0, t, fd)), Uf=float(np.interp(toff, t, fd)),
              clo=100 * (np.interp(nxt[0], t, fd) / np.interp(t0, t, fd) - 1))
     runs.append(w)
 
 K = ['F18', 'F21', 'F24', 'F30']
 FREQ = {'F18': 1.8, 'F21': 2.1, 'F24': 2.4, 'F30': 3.0}
-CUTS = [('accepted', lambda r: r['prim']),
-        ('all complete', lambda r: r['comp']),
-        (r'$|$clo$|\leq10\%$', lambda r: r['comp'] and abs(r['clo']) <= 10),
-        (r'$|$clo$|\leq6\%$', lambda r: r['comp'] and abs(r['clo']) <= 6)]
+CUTS = [('all runs', lambda r: r['prim']),
+        (r'$|$clo$|\leq10\%$', lambda r: r['prim'] and abs(r['clo']) <= 10),
+        (r'$|$clo$|\leq6\%$', lambda r: r['prim'] and abs(r['clo']) <= 6)]
 
 prim = {k: [r for r in runs if r['cand'] == k and r['prim']] for k in K}
 model = {}

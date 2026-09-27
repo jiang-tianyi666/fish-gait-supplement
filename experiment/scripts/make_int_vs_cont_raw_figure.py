@@ -99,7 +99,7 @@ for g, f, pref in [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
                     sd=float(Cs.std(ddof=1)) if len(Cs) > 1 else 0.0,
                     pts=[(w['Ubar'], w['cot']) for w in keep]))
 
-for lab, pat in [('T0142', '*173011'), ('C21', '*161036'), ('C23', '*161459')]:
+for lab, pat in [('T0142', '*173011')]:
     keep, fq = [], None
     for sf in glob.glob(os.path.join(REV, '**', pat, 'summary.csv'), recursive=True):
         base = os.path.dirname(sf)
