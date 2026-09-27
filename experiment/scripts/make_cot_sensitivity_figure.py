@@ -144,10 +144,12 @@ def main():
     ax.set_title('(b) energy per metre: delivered to the water vs. drawn from the battery',
                  loc='left', fontsize=6.8)
     # annotate the ratio at two speeds
-    for u0 in (0.15, 0.35):
+    for u0 in (0.10, 0.40):   # the two speeds quoted in Extended Material Sec. S11
         c0 = np.interp(u0, base[:, 0], base[:, 1])
         h0 = 0.5 * RHO * CDC * A_WET * u0 ** 2 / M
-        ax.annotate(rf'$\eta$ = {100*h0/c0:.1f}–{100*4*h0/c0:.1f}%', (u0, np.sqrt(c0 * h0)),
+        lo, hi = 100 * h0 / c0, 400 * h0 / c0
+        fmt = (lambda v: f'{v:.2f}') if hi < 1 else (lambda v: f'{v:.1f}')
+        ax.annotate(rf'$\eta$ = {fmt(lo)}–{fmt(hi)}%', (u0, np.sqrt(c0 * h0)),
                     ha='center', fontsize=6, color=C['ink'])
 
     for ext in ('png', 'pdf'):
