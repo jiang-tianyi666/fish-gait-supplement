@@ -63,4 +63,6 @@ print(f'windows below the median envelope : {below_med.sum()}/{len(cot)} '
       f'({100 * below_med.mean():.1f}%)')
 print(f'  of these, inside the band       : {int((below_med & ~below_lo).sum())}')
 print(f'  still below the band            : {int(below_lo.sum())}')
+r = np.corrcoef(ratio, cot / np.interp(v, Ubars, med))[0, 1]
+print(f'corr(burst-power ratio, CoT / median envelope): r = {r:+.2f}')
 print('wrote', _os.path.join(OUT, 'cot_frontier_band.npz'))
