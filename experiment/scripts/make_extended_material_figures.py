@@ -224,7 +224,7 @@ def fig_reconstruction():
             ax.annotate(lab, (tend, r['Ui']), xytext=(-3, 2), textcoords='offset points',
                         ha='right', fontsize=5.4, color=col)
     ax.plot(be, v_peak, '^', color=C['ink'], ms=5, zorder=5)
-    ax.annotate(r'$U_f = v_{peak}$ at tail-off', (be, v_peak), xytext=(6, 4), textcoords='offset points', fontsize=6)
+    ax.annotate(r'$U_f = v_\mathrm{peak}$ at tail-off', (be, v_peak), xytext=(6, 4), textcoords='offset points', fontsize=6)
     ax.set_xlim(0, tend); ax.set_ylim(0, v_peak * 1.25)
     ax.set_xlabel('time from burst start (s)'); ax.set_ylabel(r'speed $U$ (m s$^{-1}$)')
     ax.set_title(f'(a) integer-beat windows on {TRIAL[:-4]} (f = {f:g} Hz, N = {nb}): '

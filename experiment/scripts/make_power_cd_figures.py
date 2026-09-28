@@ -189,7 +189,7 @@ def fig_pcoast():
             label='trials')
     ax.axhline(med, color=FIT_COLOR, lw=1.2, label=rf'median $= {med:.3f}$ W')
     ax.set_xlabel(r'Tail-beat frequency $f$ (Hz)')
-    ax.set_ylabel(r'$P_{\mathrm{coast}}$ (W)')
+    ax.set_ylabel(r'$P_{idle}$ (W)')
     ax.set_ylim(0, max(1.0, P.max() * 1.1))
     ax.legend(loc='upper right')
     save(fig, 'fig_pcoast_freq')
@@ -301,9 +301,9 @@ def _fig_envelope_body():
     proxy = Line2D([], [], marker='o', ls='none', mfc='0.6', mec='white',
                    mew=0.2, ms=3.5, label='Reconstructed gaits (n=498)')
     h_idle = Line2D([], [], color=ENV_IDLE, lw=1.8,
-                    label=r'Optimal, with $P_{\mathrm{idle}}$')
+                    label=r'Optimal, with $P_{idle}$')
     h_noid = Line2D([], [], color=ENV_NOID, lw=1.2, ls=(0, (5, 2)),
-                    label=r'Optimal, $P_{\mathrm{idle}}=0$')
+                    label=r'Optimal, $P_{idle}=0$')
     h_cyc = Line2D([], [], marker='*', ls='none', mfc='#f08a7a', mec='#cc2222',
                    mew=0.35, ms=5.5, label='Measured runs (n=30)')
     h_meas = Line2D([], [], marker='*', ls='none', mfc='#cc2222', mec='k',
@@ -342,7 +342,7 @@ def fig_duty():
     ax.plot(Ub, duty, 'D', mfc=PC_COLOR, mec='0.2', mew=0.4, ms=3.5, ls='none',
             zorder=3)
     ax.set_xlabel(r'Mean speed $\bar U$ (m s$^{-1}$)')
-    ax.set_ylabel(r'Optimal duty cycle $d^{*}$')
+    ax.set_ylabel(r'Optimal duty cycle $\delta^{*}$')
     ax.set_xlim(0, 0.46)
     ax.set_ylim(0, 0.6)
     save(fig, 'fig_duty')

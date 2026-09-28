@@ -12,7 +12,7 @@ J kg<sup>-1</sup> m<sup>-1</sup>, and does **not** include *g*.
 
 | Symbol | Meaning | Units |
 |---|---|---|
-| `U(t)` | instantaneous swimming speed | m s<sup>-1</sup> |
+| `U(t)` | tail-beat-averaged forward speed | m s<sup>-1</sup> |
 | `U_inf(f)` | terminal (asymptotic) speed at tail-beat frequency `f`; peaks at ≈0.69 m s<sup>-1</sup> near 2.4 Hz for the primary build | m s<sup>-1</sup> |
 | `tau(f)` | acceleration time constant of the hyperbolic-tangent law | s |
 | `k' = tau * U_inf` | characteristic acceleration distance | m |
@@ -38,6 +38,7 @@ actuation inputs (`f`, fixed amplitude, `N`) or by its speed band
 | `k` | window-start beat index, `k` ∈ {0,…,N−1}; phase closure quantises admissible windows to this integer-beat lattice | – |
 | `delta` | duty cycle, `t_b/(t_b + t_c)` | – |
 | `t_b`, `t_c` | burst and coast durations | s |
+| `T` | cycle period, `t_b + t_c` | s |
 | `D_b`, `D_c` | burst and coast displacements | m |
 | `*` superscript | value selected by the optimiser, e.g. `U_i*`, `delta*` | – |
 
@@ -56,12 +57,12 @@ actuation inputs (`f`, fixed amplitude, `N`) or by its speed band
 
 | Symbol | Meaning |
 |---|---|
-| `T` | time-averaged thrust over a burst |
+| `<T>` | time-averaged thrust over a burst |
 | `b` | constant with units of **mass per length** in `m_fish * dU/dt = b (U_inf² − U²)`; the tanh law follows whenever the dynamics take this form, for constant thrust with quadratic drag and for velocity-dependent elongated-body thrust alike |
 | `C_D = 2 m_fish / (rho A U_inf tau)` | **effective** burst drag coefficient, obtained by recasting the measured `tau`. Exact for constant thrust; the residual thrust dependence is bounded by the slip ratio `U_inf/V <= 0.6`. |
 | `C_d,b` | burst drag coefficient (the low-slip limit of `C_D`) |
 | `C_d,c` = 0.0114 | coast drag coefficient, from 246 glide segments by linear fit of `1/U` against `t` (median) |
-| `K_C = 2 m_fish / (rho C_d,c A)` = 2.432 m | coast length scale; `D_c = K_C ln(U_f/U_i)`, `t_c = K_C (U_f − U_i)/(U_i U_f)` |
+| `K_c = 2 m_fish / (rho C_d,c A)` = 2.432 m | coast length scale; `D_c = K_c ln(U_f/U_i)`, `t_c = K_c (U_f − U_i)/(U_i U_f)` |
 | `Re = U_inf L / nu` | Reynolds number |
 | `Re_c` ≈ 1.5×10<sup>5</sup> | Reynolds number at which the `C_D`–`Re` slope steepens, from `Re^-0.4` to `Re^-1.3` |
 
@@ -84,8 +85,8 @@ U(t)      = U_inf tanh(t/tau + atanh(U_i/U_inf))    burst from U_i, eq. (2)
 t_b       = tau [atanh(U_f/U_inf) - atanh(U_i/U_inf)]
 D_b       = k' [ln cosh(xi_f) - ln cosh(xi_i)]
 1/U       = 1/U_f + (rho C_d,c A / 2 m_fish) t      coast
-D_c       = K_C ln(U_f/U_i)
-t_c       = K_C (U_f - U_i)/(U_i U_f)
+D_c       = K_c ln(U_f/U_i)
+t_c       = K_c (U_f - U_i)/(U_i U_f)
 CoT       >= P_idle/(m_fish Ubar)                   gait-independent idle floor
 ```
 
