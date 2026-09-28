@@ -243,11 +243,11 @@ CONT = [('hold @ 0.14', 'T0142_continuous_raw_valid_20260905', False, 0.51),
         ('hold @ 0.20', 'C21_continuous_raw_valid_20260905', False, 0.84),
         ('hold @ 0.23', 'C23_continuous_paper_20260906/formal_N5/raw_data', True, 0.98)]
 print(f"{'continuous baseline':24}{'f_hold':>8}{'n':>3}{'Ubar':>9}{'CoT':>8}{'sd':>7}")
-CU, CC = [], []
+CU, CC, CS, CN = [], [], [], []
 for lab, folder, up, fh in CONT:
     v = continuous(folder, up)
     U, Us, n = ms([w['Ubar'] for w in v]); Cx, Cs, _ = ms([w['cot'] for w in v])
-    CU.append(U); CC.append(Cx)
+    CU.append(U); CC.append(Cx); CS.append(Cs); CN.append(n)
     print(f'{lab:24}{fh:8.2f}{n:3d}{U:9.4f}{Cx:8.3f}{Cs:7.3f}')
     rec('B_cont', lab, f_hold=fh, n=n, Ubar=round(U, 4), cot=round(Cx, 3), cot_sd=round(Cs, 3))
 CU, CC = np.array(CU), np.array(CC)
@@ -359,6 +359,21 @@ if sub:
     sv = [100 * (1 - r['C'] / cont_at(r['U'])) for r in sub]
     print(f"  off-optimal frequency (f = 0.75 Hz) at the same speed:"
           f" saving {min(sv):.1f}-{max(sv):.1f}%  <- the frequency choice is worth ~15 points")
+
+# the power law is only an interpolant through three hold means (1 dof), so its
+# R^2 carries no information; what matters is how far the uncertainty of the
+# three means moves the baseline at each gait's own speed (Monte Carlo, the
+# coefficient and exponent drawn jointly by refitting perturbed means).
+rng = np.random.default_rng(0)
+CS, CN = np.array(CS), np.array(CN)
+for lab, sc in [('s.e. of the hold means', CS / np.sqrt(CN)), ('run-to-run s.d.', CS)]:
+    fits = [np.polyfit(np.log(CU), np.log(CC + rng.normal(0, sc)), 1) for _ in range(20000)]
+    print(f"  baseline uncertainty ({lab}): exponent 95% "
+          f"[{np.percentile([f[0] for f in fits], 2.5):.3f}, {np.percentile([f[0] for f in fits], 97.5):.3f}]")
+    for r in sorted(INT, key=lambda r: r['U']):
+        if CU.min() <= r['U'] <= CU.max():
+            sv = [100 * (1 - r['C'] / np.exp(a0 + b0 * np.log(r['U']))) for b0, a0 in fits]
+            print(f"     {r['src']:24} saving 95% [{np.percentile(sv, 2.5):.1f}, {np.percentile(sv, 97.5):.1f}]")
 
 # --- B4: where the energy goes (answers "why 30% and not 50-60%") ----------
 print('\n--- B4. energy split of the converged intermittent cycles ---')
