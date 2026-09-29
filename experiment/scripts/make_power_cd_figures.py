@@ -53,11 +53,11 @@ OUT  = os.path.join(ROOT, 'experiment/outputs')
 WIN  = os.path.join(OUT, 'windows_trial0_integerbeat.npz')
 FRONT = os.path.join(OUT, 'cot_frontier_trial0.npz')
 # Measured real-robot validation runs: SIX closed-loop gaits, five independent
-# runs each (re-run 2026-09-26, one session, interleaved; accepted on acquisition
-# quality only).  Each run contributes its FIRST trough-to-trough cycle (the second
-# is cut by the end of the tank).  Speed closure is measured on fd_speed, the signal
-# the controller detects troughs on, as in the other closed-loop campaigns; the
-# +-5% closure criterion is a sensitivity cut, not an exclusion rule.
+# runs each (recorded 2026-09-26; three runs replaced on 2026-09-27, see
+# experiment/raw_data_closed_loop/README.md).  Each run contributes its FIRST
+# trough-to-trough cycle (the second is cut by the end of the tank).  Speed
+# closure is measured on fd_speed, the signal the controller detects troughs on;
+# all 30 first cycles close within +-5%.
 MEAS_DIR = 'experiment/raw_data_closed_loop'
 MEAS_GAITS = [('1', 2.7, 'R140'), ('2', 2.7, 'R170'), ('3', 2.7, 'R200'),
               ('4', 2.4, 'R250'), ('5', 2.4, 'R285'), ('6', 2.4, 'R320')]

@@ -24,7 +24,7 @@ import csv, numpy as np
 from collections import defaultdict
 
 # ---- trial_0 calibration constants ----------------------------------------
-M      = 0.95716          # kg, dry mass
+M      = 0.95716          # kg, body mass estimated from the body geometry
 RHO    = 1000.0           # kg/m^3, water
 CDC    = 0.0114           # coast drag coefficient (246 glides)
 A_WET  = 0.06905          # m^2, wetted area

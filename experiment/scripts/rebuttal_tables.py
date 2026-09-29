@@ -258,8 +258,8 @@ print(f'  fit: CoT = {np.exp(aa):.3f} * Ubar^({bb:.3f}), R^2 = '
 
 # --- intermittent, converged cycles only -----------------------------------
 INT = []
-# (i) the six closed-loop optimal gaits: five independent runs each (re-run
-# 2026-09-26, one session, interleaved, accepted on acquisition quality only).
+# (i) the six closed-loop optimal gaits: five independent runs each (recorded
+# 2026-09-26; three runs replaced on 2026-09-27, see raw_data_closed_loop/README.md).
 # Each run contributes its FIRST trough-to-trough cycle; closure is measured on
 # fd_speed (the signal the controller detects troughs on).  All five runs are
 # reported; the +-5% closure criterion is applied only as a sensitivity cut.

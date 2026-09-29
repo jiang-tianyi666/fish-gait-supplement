@@ -25,10 +25,11 @@ BASE = _os.path.join(_ROOT, 'experiment')
 RD   = BASE + '/burst_coast/phase_a_grid_20260420/raw_data'
 OUT  = BASE + '/outputs'
 
-M_FISH = 0.95716   # kg, trial_0 dry mass
+M_FISH = 0.95716   # kg, trial_0 body mass estimated from the body geometry
 
 def integ(t, y):
-    return np.trapz(y, t)
+    trapezoid = np.trapezoid if hasattr(np, 'trapezoid') else np.trapz
+    return trapezoid(y, t)
 
 def first_return_time(t, vx, t_start_search, U_i):
     """First time t2 > t_start_search where vx crosses down to U_i (linear interp)."""
