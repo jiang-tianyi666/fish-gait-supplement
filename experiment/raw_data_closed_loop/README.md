@@ -1,4 +1,4 @@
-# Closed-loop intermittent gaits (Table I, Figs. 6 and 7c; Extended Material Secs. S5, S7)
+# Closed-loop intermittent gaits (Table I, Figs. 6 and 7c)
 
 Six gaits run from the optimizer set-points, five runs each (30 records). Each
 run starts from rest, accelerates to the first trough, then alternates bursts
