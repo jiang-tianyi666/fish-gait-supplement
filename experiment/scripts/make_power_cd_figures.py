@@ -159,7 +159,7 @@ def fig_pburst():
             label=rf'$\bar P_b = {b:.3f} + {m:.3f}\,f$')
     ax.set_xlabel(r'Tail-beat frequency $f$ (Hz)')
     ax.set_ylabel(r'$\bar P_b$ (W)')
-    ax.legend(loc='upper left')
+    ax.legend(loc='upper left', frameon=True, framealpha=0.9, edgecolor='none')
     save(fig, 'fig_pburst_freq')
 
 

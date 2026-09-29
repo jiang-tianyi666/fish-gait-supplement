@@ -108,9 +108,10 @@ for k in ks:
     e = stats.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / np.sqrt(len(v))
     axB.errorbar(k, v.mean(), yerr=e, fmt='o', ms=3.5, color=col, capsize=2, lw=1.0)
     axB.scatter([k] * len(v), v, s=5, color=col, alpha=0.5, lw=0, zorder=3)
-    dy = 11 if k == 4 else -12
-    axB.annotate(f'{c.mean():+.1f}\\%', (k, v.mean()), xytext=(0, dy),
-                 textcoords='offset points', ha='center', fontsize=5.6, color=col)
+    lab = 'truncated' if k == max(ks) else f'${c.mean():+.1f}\\%$'
+    off, ha = ((-7, 0), 'right') if k == max(ks) else ((0, 8), 'center')
+    axB.annotate(lab, (k, v.mean()), xytext=off, textcoords='offset points',
+                 ha=ha, va='bottom' if k != max(ks) else 'center', fontsize=6.5, color='#555555' if col == BAD_C else col)
 axB.axhline(np.mean([mu[k].mean() for k in (2, 3)]), color=OK_C, ls=':', lw=0.7)
 axB.set_xticks(ks); axB.set_xlabel('Cycle index')
 axB.set_ylabel(r'CoT (J kg$^{-1}$ m$^{-1}$)')
@@ -182,9 +183,9 @@ for (u, c), side in ((INT[0], 'left'), (INT[1], 'left'), (INT[2], 'left')):
     sv = 100 * (1 - c / (np.exp(aa) * u ** bb))
     axC.annotate(rf'$-{sv:.0f}\%$', (u, 0.5 * (c + np.exp(aa) * u ** bb)),
                  xytext=(-4 if side == 'right' else 5, 0), textcoords='offset points',
-                 fontsize=6.2, color=U_C, ha=side, va='center')
+                 fontsize=6.8, color=U_C, ha=side, va='center')
 axC.annotate(r'$-21\%$', (0.1445, 8.75), xytext=(0, 4), textcoords='offset points',
-             fontsize=6.2, color=OK_C, ha='center', va='bottom')
+             fontsize=6.8, color=OK_C, ha='center', va='bottom')
 axC.set_xlabel(r'Mean speed $\bar U$ (m s$^{-1}$)')
 axC.set_ylabel(r'CoT (J kg$^{-1}$ m$^{-1}$)')
 axC.set_xlim(0.128, 0.235); axC.set_ylim(5.4, 11.8)
@@ -193,7 +194,7 @@ axC.legend(handles=[
            label='continuous'),
     Line2D([], [], ls='none', marker='o', color=U_C, ms=3.4, label=r'gait, $f{=}2.7$'),
     Line2D([], [], ls='none', marker='^', color=OK_C, ms=3.4, label=r'gait, $f{=}0.75$')],
-    loc='upper right', fontsize=5.4, handletextpad=0.4, borderpad=0.25)
+    loc='upper right', fontsize=6, handletextpad=0.4, borderpad=0.25)
 axC.set_title('(c) versus continuous swimming', fontsize=7, loc='left')
 
 for ext in ('pdf', 'png'):
