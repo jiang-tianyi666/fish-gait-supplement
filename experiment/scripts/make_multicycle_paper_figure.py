@@ -25,16 +25,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from unified_metrics import load, window, events, M
 
-plt.style.use(['science', 'ieee'])
-plt.rcParams['savefig.bbox'] = 'standard'
-plt.rcParams['text.latex.preamble'] = \
-    r'\usepackage{amsmath}\usepackage{newtxtext,newtxmath}'
+import r2_style as S
+S.apply()
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 REV = os.path.join(ROOT, 'campaigns')
 SUB = os.path.join(ROOT, 'experiment', 'raw_data_closed_loop')
 OUT = os.path.join(ROOT, 'experiment', 'outputs')
-U_C, P_C, OK_C, BAD_C = '#0072B2', '#D62728', '#009E73', '#999999'
+U_C, P_C, OK_C, BAD_C = S.SPEED, S.POWER, S.PERIODIC, '#999999'
 PIDLE = 0.656
 
 # ---------------------------------------------------------------- data -----
@@ -68,55 +66,48 @@ for sf in glob.glob(os.path.join(REV, '**', '*173011', 'summary.csv'), recursive
             runs.append(dict(t=t, v=np.asarray(d['speed'], float), P=P, ok=ok,
                              cyc=cyc, t_ref=min(w['t0'] for w in cyc.values())))
 
-fig = plt.figure(figsize=(7.16, 1.66))          # IEEE double-column width
-gs = fig.add_gridspec(1, 3, width_ratios=[1.45, 1.0, 1.0], wspace=0.42,
-                      left=0.058, right=0.995, top=0.875, bottom=0.265)
-axA, axB, axC = (fig.add_subplot(gs[0]), fig.add_subplot(gs[1]),
-                 fig.add_subplot(gs[2]))
+fig = plt.figure(figsize=(S.TEXT_W, 1.66))      # IEEE double-column width
+gs = fig.add_gridspec(1, 2, width_ratios=[1.9, 1.0], wspace=0.22,
+                      left=0.055, right=0.99, top=0.875, bottom=0.22)
+# (a) speed above power on a shared time axis, as in Li et al. 2021 Fig. 1,
+# instead of two y axes over one another
+ga = gs[0].subgridspec(2, 1, height_ratios=[1.35, 1], hspace=0.10)
+axA, axA2 = fig.add_subplot(ga[0]), fig.add_subplot(ga[1])
+axC = fig.add_subplot(gs[1])
 
 # ---- (a) four cycles, five repeats overlaid --------------------------------
-axA2 = axA.twinx()
 for r in runs:
     tt = r['t'] - r['t_ref']
     m = r['ok'] & (tt >= -0.05) & (tt <= 14.6)
-    axA2.plot(tt[m], r['P'][m], color=P_C, lw=0.35, alpha=0.45, zorder=2)
+    axA2.plot(tt[m], r['P'][m], color=P_C, lw=0.35, alpha=0.55, zorder=2)
     axA.plot(tt[m], r['v'][m], color=U_C, lw=0.6, alpha=0.75, zorder=3)
 r0 = runs[0]
 for k, w in r0['cyc'].items():
     a, b = w['t0'] - r0['t_ref'], w['t1'] - r0['t_ref']
     good = k in (2, 3)
-    axA.axvspan(a, b, color=OK_C if good else BAD_C, alpha=0.13 if good else 0.10,
-                lw=0, zorder=0)
-    axA.text(0.5 * (a + b), 0.211, f'{k}', ha='center', va='top', fontsize=6.5,
-             color='0.25')
-axA2.axhline(PIDLE, color=OK_C, ls='--', lw=0.6, zorder=1)
-axA.set_xlabel(r'Time (s)')
-axA.set_ylabel(r'Speed $U$ (m s$^{-1}$)', color=U_C)
-axA2.set_ylabel(r'Power $P$ (W)', color=P_C)
-axA.tick_params(axis='y', colors=U_C)
-axA2.tick_params(axis='y', colors=P_C)
-axA.set_xlim(-0.05, 14.6); axA.set_ylim(0.055, 0.215); axA2.set_ylim(0, 4.6)
-axA.set_title(r'(a) four cycles $\times$ five repeats', fontsize=7, loc='left')
+    for ax in (axA, axA2):
+        ax.axvspan(a, b, color=OK_C if good else BAD_C, alpha=0.13 if good else 0.10,
+                   lw=0, zorder=0)
+    tag = {1: '1 (start-up)', max(r0['cyc']): f"{max(r0['cyc'])} (cut off)"}.get(k, f'{k}')
+    axA.text(0.5 * (a + b), 0.2, tag, ha='center', va='top', fontsize=6.5,
+             color=OK_C if good else '0.35')
+axA2.axhline(PIDLE, color='k', ls='--', lw=0.6, zorder=1)
+axA2.text(14.4, PIDLE + 0.25, r'$P_{idle}$', ha='right', va='bottom', fontsize=6.2)
+axA2.set_xlabel(r'Time (s)')
+axA.set_ylabel(r'$U$ ($\mathregular{m\ s^{-1}}$)')
+axA2.set_ylabel(r'$P$ (W)')
+axA.set_xlim(-0.05, 14.6); axA2.set_xlim(-0.05, 14.6)
+axA.set_ylim(0.06, 0.205); axA2.set_ylim(0, 4.8)
+axA.set_xticklabels([])
+S.letter(axA, 'a', x=-0.075, y=1.06)
 
-# ---- (b) per-cycle statistics ---------------------------------------------
+# ---- per-cycle CoT, written above each cycle of (a) ----------------------
 ks = sorted({k for r in runs for k in r['cyc']})
-mu = {k: np.array([r['cyc'][k]['cot'] for r in runs if k in r['cyc']]) for k in ks}
-cl = {k: np.array([r['cyc'][k]['clo'] for r in runs if k in r['cyc']]) for k in ks}
 for k in ks:
-    v, c = mu[k], cl[k]
-    col = OK_C if abs(c.mean()) <= 5 else BAD_C
-    e = stats.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / np.sqrt(len(v))
-    axB.errorbar(k, v.mean(), yerr=e, fmt='o', ms=3.5, color=col, capsize=2, lw=1.0)
-    axB.scatter([k] * len(v), v, s=5, color=col, alpha=0.5, lw=0, zorder=3)
-    lab = 'truncated' if k == max(ks) else f'${c.mean():+.1f}\\%$'
-    off, ha = ((-7, 0), 'right') if k == max(ks) else ((0, 8), 'center')
-    axB.annotate(lab, (k, v.mean()), xytext=off, textcoords='offset points',
-                 ha=ha, va='bottom' if k != max(ks) else 'center', fontsize=6.5, color='#555555' if col == BAD_C else col)
-axB.axhline(np.mean([mu[k].mean() for k in (2, 3)]), color=OK_C, ls=':', lw=0.7)
-axB.set_xticks(ks); axB.set_xlabel('Cycle index')
-axB.set_ylabel(r'CoT (J kg$^{-1}$ m$^{-1}$)')
-axB.set_xlim(0.5, max(ks) + 0.5); axB.set_ylim(7.2, 15.4)
-axB.set_title(r'(b) per cycle, closure annotated', fontsize=7, loc='left')
+    v = np.array([r['cyc'][k]['cot'] for r in runs if k in r['cyc']])
+    a_, b_ = r0['cyc'][k]['t0'] - r0['t_ref'], r0['cyc'][k]['t1'] - r0['t_ref']
+    axA.text(0.5 * (a_ + b_), 0.072, f'CoT {v.mean():.1f} ± {v.std(ddof=1):.1f}', ha='center',
+             va='bottom', fontsize=6.2, color=OK_C if k in (2, 3) else '0.35')
 
 # ---- (c) converged cycles vs speed-matched continuous ----------------------
 def cont(folder, up):
@@ -181,23 +172,23 @@ for u, c in INT:
                                  shrinkB=1.5), zorder=3)
 for (u, c), side in ((INT[0], 'left'), (INT[1], 'left'), (INT[2], 'left')):
     sv = 100 * (1 - c / (np.exp(aa) * u ** bb))
-    axC.annotate(rf'$-{sv:.0f}\%$', (u, 0.5 * (c + np.exp(aa) * u ** bb)),
+    axC.annotate(rf'$-${sv:.0f}%', (u, 0.5 * (c + np.exp(aa) * u ** bb)),
                  xytext=(-4 if side == 'right' else 5, 0), textcoords='offset points',
                  fontsize=6.8, color=U_C, ha=side, va='center')
-axC.annotate(r'$-21\%$', (0.1445, 8.75), xytext=(0, 4), textcoords='offset points',
+axC.annotate(r'$-$21%', (0.1445, 8.75), xytext=(0, 4), textcoords='offset points',
              fontsize=6.8, color=OK_C, ha='center', va='bottom')
-axC.set_xlabel(r'Mean speed $\bar U$ (m s$^{-1}$)')
-axC.set_ylabel(r'CoT (J kg$^{-1}$ m$^{-1}$)')
+axC.set_xlabel(r'Mean speed $\bar U$ ($\mathregular{m\ s^{-1}}$)')
+axC.set_ylabel(r'CoT ($\mathregular{J\ kg^{-1}\ m^{-1}}$)')
 axC.set_xlim(0.128, 0.235); axC.set_ylim(5.4, 11.8)
 axC.legend(handles=[
     Line2D([], [], ls='none', marker='s', mfc='white', mec='0.25', mew=0.7, ms=3.4,
            label='continuous'),
-    Line2D([], [], ls='none', marker='o', color=U_C, ms=3.4, label=r'gait, $f{=}2.7$'),
-    Line2D([], [], ls='none', marker='^', color=OK_C, ms=3.4, label=r'gait, $f{=}0.75$')],
-    loc='upper right', fontsize=6, handletextpad=0.4, borderpad=0.25)
-axC.set_title('(c) versus continuous swimming', fontsize=7, loc='left')
+    Line2D([], [], ls='none', marker='o', color=U_C, ms=3.4, label=r'$2.7$ Hz gaits'),
+    Line2D([], [], ls='none', marker='^', color=OK_C, ms=3.4, label=r'$0.75$ Hz, gait of (a)')],
+    loc='upper right', fontsize=6, handletextpad=0.3, borderpad=0.2)
+S.letter(axC, 'b', x=-0.2)
 
 for ext in ('pdf', 'png'):
-    p = os.path.join(OUT, f'fig_multicycle.{ext}')
+    p = os.path.join(OUT, f'fig_multicycle_r2.{ext}')
     fig.savefig(p, dpi=600 if ext == 'png' else None)
     print('wrote', p)

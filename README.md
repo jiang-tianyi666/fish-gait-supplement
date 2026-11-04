@@ -12,12 +12,16 @@ pip install -r requirements.txt
 python experiment/scripts/reconstruct_windows.py   # 261 trials -> 498 windows
 python experiment/scripts/optimize_cot.py          # analytic speed-CoT envelope
 python experiment/scripts/rebuttal_tables.py       # numbers quoted in the response
-python experiment/scripts/make_power_cd_figures.py # Figs. 5 and 6, Table I values
+python experiment/scripts/make_power_cd_figures.py # Table I values
+python experiment/scripts/make_r2_figures.py       # Figs. 1, 3, 4, 5 and 6
+python experiment/scripts/make_multicycle_paper_figure.py  # Fig. 7
 ```
 
 Python ≥3.10 with `numpy`, `scipy`, `matplotlib`, `pandas`, `h5py` and
-`SciencePlots`. The figure scripts render text through LaTeX with the `newtx`
-fonts; `rebuttal_tables.py` does not need LaTeX. All scripts resolve paths from
+`SciencePlots`. The figures of the current manuscript (`make_r2_figures.py`,
+`make_multicycle_paper_figure.py`, style in `r2_style.py`) use Arial and do not
+need LaTeX; the older figure scripts render text through LaTeX with the `newtx`
+fonts. All scripts resolve paths from
 `FISH_ROOT` (default: the repository root).
 
 ## Layout
@@ -34,7 +38,7 @@ experiment/raw_data_closed_loop/
     the six closed-loop gaits of Table I, five runs each (see its README).
 campaigns/
     multicycle_strategy_compare_*/   four-cycle gait, five repeats (Fig. 7)
-    C21_/C23_/T0142_continuous_*/    speed-matched continuous swimming (Fig. 7c)
+    C21_/C23_/T0142_continuous_*/    speed-matched continuous swimming (Fig. 7b)
     R10-2B_time_switch_20260906_v2/  same-speed test, four gaits x 5 (see its README)
     air_vs_water_20260630/           same burst command in air and in water
 tau_re_data/tau_data.npz             tau-Re records behind Fig. 5c
@@ -57,11 +61,9 @@ experiment/scripts/                  analysis and figure scripts (below)
 
 | Letter | Script |
 |---|---|
-| Fig. 1 | `make_concept_figure.py` |
-| Fig. 3 | `make_fish_grid_figures.py` |
-| Fig. 4 | `make_collapse_merged_figure.py` |
-| Fig. 5, Fig. 6, Table I | `make_power_cd_figures.py` (band of Fig. 6: `make_frontier_band.py`) |
+| Figs. 1, 3, 4, 5, 6 | `make_r2_figures.py` (style: `r2_style.py`; per-trial fits of Fig. 4 from `make_collapse_merged_figure.py`; band of Fig. 6 from `make_frontier_band.py`) |
 | Fig. 7 | `make_multicycle_paper_figure.py` |
+| Table I | `make_power_cd_figures.py` |
 | Windows, envelope, idle power | `reconstruct_windows.py`, `optimize_cot.py`, `calibrate_idle_power.py` |
 
 | Author's response | Script |
@@ -69,4 +71,5 @@ experiment/scripts/                  analysis and figure scripts (below)
 | same-speed test (R10-2), cost comparison (R10-3), savings (R10-1) | `rebuttal_tables.py` (sections A, D, B) |
 | air versus water (R9-2) | `make_air_vs_water_figure.py` |
 
-The remaining `make_*.py` scripts draw diagnostic views of the same data.
+The remaining `make_*.py` scripts draw the figures of the earlier revisions and
+diagnostic views of the same data.
