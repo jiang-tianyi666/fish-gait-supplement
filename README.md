@@ -1,8 +1,11 @@
-# Data and code — Reconstructing Intermittent Swimming Gaits from Acceleration Trials
+# Data and code — Reconstructing Intermittent Swimming Gaits from Acceleration Trials for Energy-Efficient Robotic Fish
 
-Anonymous data and code for an IEEE RA-L submission under double-anonymous
-review. The repository holds the raw records behind the letter and the scripts
-that regenerate every figure and number in it and in the author's response.
+Companion data and code for the *IEEE Robotics and Automation Letters* (RA-L) paper:
+
+> Tianyi Jiang, Yanwen Liu, and Hongzhou Jiang, "Reconstructing Intermittent Swimming Gaits from Acceleration Trials for Energy-Efficient Robotic Fish," *IEEE Robotics and Automation Letters*, accepted Dec. 2026.
+
+The repository holds the raw experimental records behind the letter and the scripts
+that regenerate every figure, table, and reported statistic.
 
 ## Quick start
 

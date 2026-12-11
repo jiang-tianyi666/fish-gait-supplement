@@ -92,7 +92,7 @@ for k, w in r0['cyc'].items():
     axA.text(0.5 * (a + b), 0.2, tag, ha='center', va='top', fontsize=6.5,
              color=OK_C if good else '0.35')
 axA2.axhline(PIDLE, color='k', ls='--', lw=0.6, zorder=1)
-axA2.text(14.4, PIDLE + 0.25, r'$P_{idle}$', ha='right', va='bottom', fontsize=6.2)
+axA2.text(14.4, PIDLE + 0.25, r'$P_{\mathrm{idle}}$', ha='right', va='bottom', fontsize=6.2)
 axA2.set_xlabel(r'Time (s)')
 axA.set_ylabel(r'$U$ ($\mathregular{m\ s^{-1}}$)')
 axA2.set_ylabel(r'$P$ (W)')
@@ -106,8 +106,10 @@ ks = sorted({k for r in runs for k in r['cyc']})
 for k in ks:
     v = np.array([r['cyc'][k]['cot'] for r in runs if k in r['cyc']])
     a_, b_ = r0['cyc'][k]['t0'] - r0['t_ref'], r0['cyc'][k]['t1'] - r0['t_ref']
-    axA.text(0.5 * (a_ + b_), 0.072, f'CoT {v.mean():.1f} ± {v.std(ddof=1):.1f}', ha='center',
-             va='bottom', fontsize=6.2, color=OK_C if k in (2, 3) else '0.35')
+    xc = 0.5 * (a_ + b_) - (0.65 if k == max(ks) else 0.0)
+    axA.text(xc, 0.072, f'CoT {v.mean():.2f} ± {v.std(ddof=1):.2f}', ha='center',
+             va='bottom', fontsize=6.2, color=OK_C if k in (2, 3) else '0.35',
+             bbox=dict(facecolor='white', alpha=0.80, edgecolor='none', pad=0.4) if k == max(ks) else None)
 
 # ---- (c) converged cycles vs speed-matched continuous ----------------------
 def cont(folder, up):
